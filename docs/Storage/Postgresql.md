@@ -264,7 +264,7 @@ VACUUM FULL documents;
     - if indexed there are options of:
         - IVFFlat - uses cluster concept, cannot be created on empty table
         - Hierarchical Navigable Small World (HNSW) - build when run
-2. Plugin index to enable diskAnn (uses memory)
+2. Plugin index to enable diskANN (uses memory)
     - only supports *Premium SSD*
     - only for General Purpose / Memory Optimized
     - You need to write
@@ -312,17 +312,17 @@ WITH (m = 16, ef_construction = 64);
 | Recall at same latency | Lower | Higher |
 
 Choose HNSW when:
+    - Query performance is your primary concern
+    - You need high recall (99%+) with low latency
+    - Your dataset doesn't change frequently
+    - Memory constraints aren't severe
 
-Query performance is your primary concern
-You need high recall (99%+) with low latency
-Your dataset doesn't change frequently
-Memory constraints aren't severe
 Choose IVFFlat when:
 
-Memory usage is a concern
-You need faster index builds for frequently changing data
-You're willing to trade some query performance for lower resource usage
-You can tolerate slightly lower recall
+    - Memory usage is a concern
+    - You need faster index builds for frequently changing data
+    - You're willing to trade some query performance for lower resource usage
+    - You can tolerate slightly lower recall
     
 ## Complete this
 1. Important, Read about performance [link](https://learn.microsoft.com/en-us/training/modules/optimize-vector-search-azure-database-postgresql/)
@@ -407,14 +407,14 @@ Layer 0 (Base Data)  [Node A] -> [B] -> [F] -> [G] -> [K] -> [Node Z]
     - What it means: The maximum number of outgoing bi-directional links (edges) connected to each node in the graph layers.
     - Default: m = 16.
     - Impact:
-    - Higher m (e.g., 32 or 64): Stronger graph connectivity, higher search recall/accuracy for complex high-dimensional vectors, but uses more RAM and takes longer to build/update.
-    - Lower m (e.g., 8 or 16): Smaller index size on disk/RAM, faster inserts/updates.
+        - Higher m (e.g., 32 or 64): Stronger graph connectivity, higher search recall/accuracy for complex high-dimensional vectors, but uses more RAM and takes longer to build/update.
+        - Lower m (e.g., 8 or 16): Smaller index size on disk/RAM, faster inserts/updates.
 - ef_construction (Search Depth During Index Building)
     - What it means: The size of the dynamic candidate list evaluated when inserting a new vector into the graph during index creation.
     - Default: ef_construction = 64.
     - Impact:
-    - Higher ef_construction (e.g., 128 or 256): Produces a higher quality graph topology with optimal connections, leading to higher search accuracy at query time, but index creation time increases.
-    - Lower ef_construction (e.g., 32): Faster index creation, but graph quality and query recall may be lower.
+        - Higher ef_construction (e.g., 128 or 256): Produces a higher quality graph topology with optimal connections, leading to higher search accuracy at query time, but index creation time increases.
+        - Lower ef_construction (e.g., 32): Faster index creation, but graph quality and query recall may be lower.
 - Query-Time Companion: hnsw.ef_search
     - ef_construction controls graph quality during index creation.
     - At query time, hnsw.ef_search (default = 40) controls how many candidate nodes are evaluated during a vector search. You can tune this dynamically per session (SET hnsw.ef_search = 100;).
