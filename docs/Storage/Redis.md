@@ -11,14 +11,14 @@
 1. **Hash Slots**: Redis Clusters horizontally partition data across 16,384 Hash Slots (`0` to `16383`).
 2. **Slot Routing**: Key strings are hashed (`CRC16(key) % 16384`) to determine which node/shard stores the key.
 3. **CROSSSLOT Error**:
-   - Happens when a single command operates on multiple keys (e.g., `MGET key1 key2`, `MSET`, transactions) that live on **different** hash slots across shards.
-   - **Does it happen in Azure Cache for Redis?**
-     - **Basic / Standard Tiers (Single Shard)**: NO `CROSSSLOT` error because all keys reside on a single primary node.
-     - **Premium Tier (OSS Cluster Mode Enabled)**: YES, `CROSSSLOT` errors can happen if keys belong to different slots across shards.
-     - **Enterprise Tier (Enterprise Clustering)**: NO for supported multi-key commands (`MGET`, `MSET`, `DEL`, `EXISTS`, `UNLINK`, `TOUCH`) because Azure's Enterprise proxy automatically routes and handles multi-slot queries transparently.
+    - Happens when a single command operates on multiple keys (e.g., `MGET key1 key2`, `MSET`, transactions) that live on **different** hash slots across shards.
+    - **Does it happen in Azure Cache for Redis?**
+        - **Basic / Standard Tiers (Single Shard)**: NO `CROSSSLOT` error because all keys reside on a single primary node.
+        - **Premium Tier (OSS Cluster Mode Enabled)**: YES, `CROSSSLOT` errors can happen if keys belong to different slots across shards.
+        - **Enterprise Tier (Enterprise Clustering)**: NO for supported multi-key commands (`MGET`, `MSET`, `DEL`, `EXISTS`, `UNLINK`, `TOUCH`) because Azure's Enterprise proxy automatically routes and handles multi-slot queries transparently.
 4. **Solution to CROSSSLOT (Hash Tags `{...}`)**:
-   - Enclose the shared entity ID in curly braces `{}` within the key name: `{user:1001}:name` and `{user:1001}:orders`.
-   - Redis hashes ONLY the content inside `{}` (`user:1001`), guaranteeing both keys land on the exact same hash slot!
+    - Enclose the shared entity ID in curly braces `{}` within the key name: `{user:1001}:name` and `{user:1001}:orders`.
+    - Redis hashes ONLY the content inside `{}` (`user:1001`), guaranteeing both keys land on the exact same hash slot!
 
 ## Authentication & Security
 1. **Microsoft Entra ID (Managed Identity)**: Passwordless authentication. Obtaind via DefaultAzureCredential to https://redis.azure.com/.default.
@@ -59,17 +59,17 @@ $redisConnectionString = "<redis-hostname>.redis.cache.windows.net:6379,password
 Azure offers two main families of Redis offerings:
 
 ### 1. Classic Tiers (Traditional Azure Cache for Redis)
-* **Basic**: Single node, no SLA, no persistence, dev/test only.
-* **Standard**: 2-node Primary/Replica with failover SLA.
-* **Premium**: Enterprise features (Clustering up to 10 shards, Zone Redundancy, Passive Geo-replication, RDB/AOF Persistence, VNet isolation).
+- **Basic**: Single node, no SLA, no persistence, dev/test only.
+- **Standard**: 2-node Primary/Replica with failover SLA.
+- **Premium**: Enterprise features (Clustering up to 10 shards, Zone Redundancy, Passive Geo-replication, RDB/AOF Persistence, VNet isolation).
 
 ### 2. Azure Managed Redis / Enterprise Tiers (Next-Gen Architecture)
-Categorized by Hardware & Resource Allocation (Memory vs CPU ratio)
-* Everything is under Enterprise Tier. OSS Cluster Mode is toggled on, CROSSSLOT rules is applied.
-* **Memory Optimized (M-Series)**: High memory-to-vCPU ratio (8:1). Best for large memory caches with lower throughput needs.
-* **Balanced (B-Series)**: Balanced memory-to-vCPU ratio (4:1). Best for standard production workloads.
-* **Compute Optimized (C-Series)**: Low memory-to-vCPU ratio (2:1). High throughput & low latency for heavy computation/search workloads.
-* **Flash Optimized (E-Series)**: Extends RAM memory into NVMe SSD storage. Cost-effective for massive datasets (RAM + NVMe). *Does not support Active-Active Geo-replication.*
+Categorized by Hardware & Resource Allocation (Memory vs CPU ratio):
+- Everything is under Enterprise Tier. OSS Cluster Mode is toggled on, CROSSSLOT rules is applied.
+- **Memory Optimized (M-Series)**: High memory-to-vCPU ratio (8:1). Best for large memory caches with lower throughput needs.
+- **Balanced (B-Series)**: Balanced memory-to-vCPU ratio (4:1). Best for standard production workloads.
+- **Compute Optimized (C-Series)**: Low memory-to-vCPU ratio (2:1). High throughput & low latency for heavy computation/search workloads.
+- **Flash Optimized (E-Series)**: Extends RAM memory into NVMe SSD storage. Cost-effective for massive datasets (RAM + NVMe). *Does not support Active-Active Geo-replication.*
 
 ## Commands
 1. [Commands](https://learn.microsoft.com/en-us/training/modules/implement-data-operations-azure-managed-redis/4-implement-data-operations?pivots=text)
