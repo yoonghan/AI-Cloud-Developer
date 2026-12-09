@@ -61,7 +61,8 @@ model_endpoint = config["OpenAI:Endpoint"]
 
 ## Revision
 1. Only basic (7days) and higher (30days) have a revision.
-2. Works like keyvault
+2. Works like keyvault.
+3. `az appconfig kv restore --name <store-name> --key "Pipeline:name" --datetime "<version-2-timestamp>"`
 
 ## Snapshot
 1. Two ways to restore it.
@@ -97,6 +98,7 @@ az appconfig kv lock \
     --key openai:domain \
     --yes
 ```
+2. User cannot delete/modify the key
 
 ## Feature flag
 1. Can be a type of
@@ -134,7 +136,7 @@ else:
     process_with_current_model(document)
 ```
 
-![App Configuration Features](img/app-configuration-features.png)
+![App Configuration Features](img/app_configuration-features.png)
 
 ## Key Vault
 1. Requires the secret URI
@@ -164,8 +166,17 @@ config = load(
 ## Differences with KeyVault
 1. No Auditing, keyvault audit changes and updates
 2. RBAC control not on secret value. Can't control who can access the secret.
-3. No limit on key/secret/certificate version.
-4. Key Vault is fully encrypted with HSM. App Config is encrypted at rest.
+3. Key Vault is fully encrypted with HSM. App Config is encrypted at rest.
+4. Only latest version, use label or revert only. AKV has versioning that can point to specific version e.g. :v2.
 5. Good features
     - Feature toggle
     - Labels - can use for multi-environment management. 
+    - Has no limit/sec on query. So can point App Config to AKV.
+    - Has built-in cache in library. AKV does not.
+6. Has Events grids similar to AKV. Use sentinel key to refresh.
+7. Delete can only rely on snapshot to recover unlike AKV, which can enable soft-delete during creation per item. Resource have soft/delete, meaning if whole config app-config deleted it can be recovered. Enabled automatically.
+
+| Protection Scope | Azure Key Vault | Azure App Configuration |
+| --- | --- | --- |
+| Whole Resource Deletion | Soft delete (7–90 days) + optional Purge Protection	Soft delete + optional | Purge Protection (Standard & Premium tiers only) |
+| Individual Item Deletion | Soft-deleted object state (must be recovered or purged before reusing the name) | Revision history (7 or 30 days) & immutable snapshots |

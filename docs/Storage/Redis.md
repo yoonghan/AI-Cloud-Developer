@@ -6,6 +6,7 @@
 2. **Content Cache**: Static content, user session data, and media metadata.
 3. **Session Store**: User web sessions across microservices.
 4. **Semantic Cache**: Store prompt vector embeddings and LLM answers to bypass repeat OpenAI calls.
+5. **Cache-aside**: Best with distributed lock (or request coalescing) so only one request recomputes the value
 
 ## Architecture & Sharding (CROSSSLOT)
 1. **Hash Slots**: Redis Clusters horizontally partition data across 16,384 Hash Slots (`0` to `16383`).
@@ -19,6 +20,15 @@
 4. **Solution to CROSSSLOT (Hash Tags `{...}`)**:
     - Enclose the shared entity ID in curly braces `{}` within the key name: `{user:1001}:name` and `{user:1001}:orders`.
     - Redis hashes ONLY the content inside `{}` (`user:1001`), guaranteeing both keys land on the exact same hash slot!
+
+## Persistence
+1. RDB (Redis Database snapshots):
+    - Creates point-in-time binary snapshots at configured intervals (SAVE/BGSAVE).
+    - Pros: compact files, low runtime I/O, fast restarts/loads. Cons: can lose all writes since last snapshot (potentially large data-loss window).
+2. AOF (Append‑Only File):
+    - Logs every write operation by appending it to a file. On restart Redis replays the log to reconstruct state.
+    - Pros: much smaller data‑loss window (depends on fsync policy), more durable. Cons: larger files, more disk I/O, requires periodic rewrite (BGREWRITEAOF) to compact logs.
+    - Fsync options: always (maximum durability, highest latency), everysec (good durability/perf tradeoff — common default), no (best perf, least durable).
 
 ## Authentication & Security
 1. **Microsoft Entra ID (Managed Identity)**: Passwordless authentication. Obtaind via DefaultAzureCredential to https://redis.azure.com/.default.
@@ -44,12 +54,13 @@ $redisConnectionString = "<redis-hostname>.redis.cache.windows.net:6379,password
     - **Redis Data Contributor**: Read, write, and delete keys (no admin config changes).
     - **Redis Data Reader**: Read-only access (ideal for caching read-only LLM results). Read-only commands (GET, MGET, HGET, etc.).
 ## High Availability & Disaster Recovery
-1. **Active-Passive (Primary/Replica)**: Standard in **Standard & Premium** tiers. 1 primary handles reads/writes, 1 passive replica syncs asynchronously for automatic failover.
-2. **Zone Redundancy**: Available in **Premium & Enterprise** tiers. Distributes nodes across multiple Availability Zones in the same region.
-3. **Geo-Replication**:
+1. Replica needs to be Manually waited
+2. **Active-Passive (Primary/Replica)**: Standard in **Standard & Premium** tiers. 1 primary handles reads/writes, 1 passive replica syncs asynchronously for automatic failover.
+3. **Zone Redundancy**: Available in **Premium & Enterprise** tiers. Distributes nodes across multiple Availability Zones in the same region.
+4. **Geo-Replication**:
     - **Passive Geo-Replication (Premium Tier)**: Asynchronously links two caches (Primary in Region A, Secondary in Region B) for read-only disaster recovery.
     - **Active-Active Geo-Replication (Enterprise Tier)**: Multi-region active-active writes powered by CRDTs (Conflict-free Replicated Data Types).
-4. **SLA & Geo-Replication Summary**:
+5. **SLA & Geo-Replication Summary**:
     - **Basic**: 0% SLA (Single node, no HA, no geo-replication).
     - **Standard**: 99.9% SLA (Primary/Replica, automatic failover).
     - **Premium**: 99.95% SLA (Adds Clustering, Zone Redundancy, Passive Geo-Replication, Persistence).
@@ -110,6 +121,7 @@ Categorized by Hardware & Resource Allocation (Memory vs CPU ratio):
 6. All LFU, LFM and LFU needs to be resetted with new expiry if doesn't want to be evicted. All these policy are based on memory.
 7. If there are plans that you want to cache Big memory data, and some are small. Then a new cluster to control both(one for big memory cache, one for smaller) are better approach, as all these LFU, LFM starts to evict small memory keys frequently.
     
+```
 Start
   |
   v
@@ -136,6 +148,7 @@ Can you tolerate key eviction?
                     +-- Yes --> Use "*-lru"
                     |
                     +-- No --> Use "*-random" or "*-ttl"
+```
 
 ## Publish/Subscribe
 1. At-most-once delivery. No durability and not guaranteed if subscriber is down.
@@ -300,6 +313,19 @@ redis_client.json().set(
     - Vector storage is numeric array
 
 ## AI Query
+
+
+| Feature  | FLAT Index | HNSW Index |
+| --- | --- | --- |
+| Search Method | Exact (Brute-Force): Compares the query vector against every stored vector. | Approximate (ANN): Navigates a multi-layer proximity graph to find close candidates. |
+| Accuracy (Recall) | 100% (guaranteed true nearest neighbors). | High (~95%+), tunable via graph parameters. |
+| Query Speed | Slower as data grows (linear O(N) scaling). | Very fast at scale (logarithmic scaling). |
+| Memory Overhead | Low (stores raw vectors only). | Higher (stores vectors plus multi-layer graph pointers). |
+| Index Build Time | Fast (no graph structure to compute). | Slower (builds graph connections during insertion). |
+| Best Used For | Small datasets (< 50,000 vectors) or when exact accuracy is mandatory. | Large datasets (> 50,000 vectors) requiring low latency and high throughput. |
+
+
+
 1. Use KNN
 ```python
 query = (
@@ -412,8 +438,14 @@ Dialect 4 | RediSearch 2.8+ (Fuzzy search and more)
             return true; // Allow request
         }
     ```
+5. The WAIT command lets the master block until N replicas have acknowledged the write, providing stronger durability guarantees at the cost of increased latency. Replication is asynchronous by default, replicas are read-only unless configured otherwise, and AOF settings on replicas do not replace the need for WAIT when immediate acknowledgement is required.
 
 ## AI Difference, between RAG and In-Memory Caching
+
+## Store
+1. HSNW
+2. FLAT
+
 ### RAG (Cosmos DB)
 1. RAG does not cache answers. It retrieves facts to give the LLM context to write a new answer.
 2. The Flow: The user asks a question -> You search Cosmos DB for relevant paragraphs from your PDF -> You send the user's question PLUS the PDF paragraphs to Azure OpenAI -> OpenAI generates a brand-new answer.
@@ -430,6 +462,7 @@ Dialect 4 | RediSearch 2.8+ (Fuzzy search and more)
 2. I store into CosmosDB using RAG architecture.
 3. I retrieve from CosmosDB and call OpenAI to get synthesized context.
 4. I store into Redis. 
+```
 User Asks Question  │
                      └───────────┬───────────┘
                                  │
@@ -451,3 +484,4 @@ User Asks Question  │
                                          3. Get Synthesized LLM Answer
                                          4. SAVE (Question Vector + Answer) to Redis
                                          5. Return Synthesized Answer
+```

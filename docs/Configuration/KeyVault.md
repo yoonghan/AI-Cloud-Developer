@@ -65,10 +65,13 @@ client.set_secret(
 ```
 
 ## Caching
-1. Due to limit, good to cache,
+1. Due to limit on query, good to cache.
 2. To invalidate caching
     - Use a special key. Sentinal Key Pattern.
     - Subscribe to event-grid
+    - Use App Config as the cache
+3. Events: KeyValueModified, KeyValueDeleted, SnapshotCreated, SnapshotModified
 
 ## Good to know.
 - App Config can be free.
+- Has purge protection/softdelete
