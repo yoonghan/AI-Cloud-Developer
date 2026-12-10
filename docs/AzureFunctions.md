@@ -1,11 +1,27 @@
 # Azure Functions
 
+!!! tip "Exam objectives (domain: Connect to and consume Azure services)"
+    *Build serverless APIs, including implementing **triggers and bindings*** · *Configure and deploy function apps*.
+
 ## Tiers
 1. **Flex Consumption Plan** - Pay as you go. This is Microsoft's recommended serverless tier. It addresses historical cold-start and networking limitations of Azure Functions by offering native Virtual Network (VNet) integration and optional "always-ready" instances. You are billed per second of active execution time.
 2. **Consumption Plan** - Traditional serverless tier with automatic scaling. Cold starts can occur when idling. Billed per execution count and resource consumption (GB-s).
 3. **Premium Plan** - Supports extended execution duration (up to 30 min default, configurable to unbounded) and reliable VNet integration for secure backend access. Designed for mission-critical workloads requiring high performance. You pay for pre-warmed compute instances (guaranteeing zero cold starts).
 4. **Dedicated (App Service) Plan** - Run functions on an existing App Service plan at no extra compute cost. Scaling is rule-based rather than purely event-driven, but instances remain constantly warm.
 5. **Container Apps Plan** - Deploy containerized Azure Functions directly into an Azure Container Apps environment. Runs serverless functions alongside microservices on the exact same VNet using KEDA autoscaling rules.
+
+| | Flex Consumption | Consumption (legacy) | Premium (Elastic) | Dedicated |
+| --- | --- | --- | --- | --- |
+| Scale to zero | Yes (or always-ready instances) | Yes | No (min 1 always warm) | No |
+| Cold start | Reduced by always-ready | Yes | **None** (pre-warmed) | None (Always On) |
+| VNet integration | **Yes** | No | Yes | Yes (Basic+) |
+| Max scale out | 1,000 instances | 200 (Windows) / 100 (Linux) | 100 | 10–30 (App Service limits) |
+| OS | **Linux only** | Windows/Linux | Windows/Linux | Windows/Linux |
+| Default / max timeout | 30 min / unbounded | **5 / 10 min** | 30 min / unbounded | 30 min / unbounded |
+| Custom container | No | No | Yes | Yes |
+
+- Exam rule of thumb: "serverless + VNet + fast scale" → **Flex Consumption**. "No cold start ever / custom container / long runs" → **Premium**. "Already paying for an App Service plan" → **Dedicated**. "Functions next to my microservices with KEDA" → **Container Apps**.
+- Flex Consumption: **per-function scaling** (HTTP functions scale separately from queue functions), instance memory sizes 512 MB / 2 GB / 4 GB, deployment from a blob container.
 
 ## Project Structure
 
@@ -45,8 +61,69 @@
 1. **HTTP Trigger Gateway Timeout**: **230 seconds (~3 minutes 50 seconds)**. This is a hard response timeout enforced by the Azure Load Balancer / App Service Gateway for HTTP triggers. For operations exceeding 230s, use an asynchronous pattern (e.g., return `202 Accepted` with a status polling URL) or decouple work via Service Bus or Durable Functions.
 2. **Function Execution Duration Limits**:
    - **Consumption Plan**: Default is 5 minutes; maximum configurable limit is 10 minutes.
-   - **Flex Consumption Plan**: Default is 5 minutes; maximum configurable limit is 30 minutes.
+   - **Flex Consumption Plan**: Default is 30 minutes; maximum is unbounded (only 60 minutes are guaranteed during scale-in).
+   - Set it in `host.json`: `"functionTimeout": "00:10:00"`.
    - **Premium / Dedicated Plans**: Default is 30 minutes; can be configured to unbounded (`-1` or `0`).
+
+## Triggers & Bindings (exam objective)
+1. **Trigger**: what starts the function. **Exactly one** per function.
+2. **Bindings**: declarative connections to data. **Input** bindings read data in, **output** bindings write data out. **Zero or more** per function. No SDK code is needed for the connection.
+3. Common ones:
+
+| Service | Trigger | Input | Output |
+| --- | --- | --- | --- |
+| HTTP | ✅ | | ✅ (HTTP response) |
+| Timer | ✅ (NCRONTAB) | | |
+| Blob Storage | ✅ (use the **Event Grid**-based source for low latency; required on Flex) | ✅ | ✅ |
+| Queue Storage | ✅ | | ✅ |
+| Service Bus | ✅ | | ✅ |
+| Event Grid | ✅ | | ✅ |
+| Event Hubs | ✅ | | ✅ |
+| Cosmos DB | ✅ (change feed + lease container) | ✅ | ✅ |
+| Azure SQL | ✅ | ✅ | ✅ |
+| Azure OpenAI (extension, preview) | | ✅ (text completion, embeddings, semantic search) | ✅ (embeddings store) |
+| MCP (extension) | ✅ (MCP tool trigger) | | |
+
+4. **Timer NCRONTAB has 6 fields** including **seconds**: `{second} {minute} {hour} {day} {month} {day-of-week}`. For example `0 */5 * * * *` = every 5 minutes, `0 0 9 * * 1-5` = 09:00 on weekdays. Time zone is UTC unless `WEBSITE_TIME_ZONE` is set (not supported on Linux Consumption).
+5. `connection` property = the **name of an app setting** (not the connection string itself). With identity-based connections the app setting is a prefix, e.g. `ServiceBusConnection__fullyQualifiedNamespace = mysb.servicebus.windows.net`.
+6. Python v2 programming model example (HTTP trigger + Cosmos DB output + queue output):
+```python
+import azure.functions as func, json
+app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
+
+@app.route(route="documents", methods=["POST"])
+@app.cosmos_db_output(arg_name="doc", database_name="ragdb", container_name="documents",
+                      connection="CosmosDBConnection")
+@app.queue_output(arg_name="msg", queue_name="embed-jobs", connection="AzureWebJobsStorage")
+def add_document(req: func.HttpRequest, doc: func.Out[func.Document], msg: func.Out[str]) -> func.HttpResponse:
+    body = req.get_json()
+    doc.set(func.Document.from_dict(body))     # write to Cosmos DB
+    msg.set(json.dumps({"id": body["id"]}))   # enqueue embedding job
+    return func.HttpResponse(status_code=202)
+
+@app.service_bus_queue_trigger(arg_name="m", queue_name="ai-jobs", connection="ServiceBusConnection")
+def process(m: func.ServiceBusMessage):
+    payload = m.get_body().decode()
+
+@app.timer_trigger(arg_name="t", schedule="0 0 2 * * *")   # 02:00 UTC daily
+def nightly_reindex(t: func.TimerRequest): ...
+```
+7. In the older model (C# in-process, JavaScript v3, Python v1) bindings live in **`function.json`** per function: `type`, `direction` (`in`/`out`), `name`, `connection`. In C# isolated they're **attributes** (`[HttpTrigger]`, `[CosmosDBOutput]`).
+8. **Retries & poison messages**: Queue Storage moves a message to `<queue>-poison` after **5** failed attempts (`maxDequeueCount`). Service Bus moves it to the **dead-letter queue** after `MaxDeliveryCount` (default 10). Timer, Event Hubs and Cosmos DB triggers support **retry policies** (`fixedDelay` / `exponentialBackoff`).
+9. `host.json` per-trigger settings, e.g. Service Bus `maxConcurrentCalls`, Queue `batchSize` + `newBatchThreshold`, `maxDequeueCount`, HTTP `routePrefix` (default `api`, giving `https://<app>.azurewebsites.net/api/<route>`).
+
+## Deploy & configure
+1. Create: storage account + plan + function app (`az functionapp create --flexconsumption-location eastus --runtime python --runtime-version 3.12 ...`). **Application Insights** is linked through `APPLICATIONINSIGHTS_CONNECTION_STRING`.
+2. Deploy:
+    - `func azure functionapp publish <app>` (Core Tools)
+    - **Zip deploy** / **run from package** (`WEBSITE_RUN_FROM_PACKAGE=1`): the package is mounted read-only. Fast and atomic.
+    - GitHub Actions (`Azure/functions-action`), Azure Pipelines, VS Code.
+    - Python: a **remote build** (`SCM_DO_BUILD_DURING_DEPLOYMENT=true`, Oryx) installs `requirements.txt` on the server, which matters for native wheels.
+3. Required app settings: `FUNCTIONS_WORKER_RUNTIME` (python, node, dotnet-isolated, java, powershell), `FUNCTIONS_EXTENSION_VERSION=~4`, `AzureWebJobsStorage`.
+4. **Deployment slots**: Premium/Dedicated (and Consumption with 2 slots). **Not supported on Flex Consumption.**
+5. Disable a single function without redeploying: app setting `AzureWebJobs.<FunctionName>.Disabled = true`.
+6. **CORS** for browser clients: `az functionapp cors add --allowed-origins https://myweb.com`.
+7. For **.NET**, use the **isolated worker** model. The in-process model reaches end of support in November 2026.
 
 ## Key Vault & Configuration
 
@@ -117,3 +194,12 @@
     - **Orchestrator Function**: Defines workflow logic in code (must be deterministic).
     - **Activity Function**: Executes individual steps/tasks (I/O, database access, API calls).
     - **Entity Functions**: Manages a small piece of durable state through explicit operations. Entities can help coordinate shared state, but an orchestrator and activities are sufficient for the document-processing scenario in this module.
+4. **Durable patterns** (know which one a scenario describes):
+    - **Function chaining**: A → B → C, the output of each step feeds the next.
+    - **Fan-out/fan-in**: run N activities in parallel (e.g. embed 500 document chunks), then aggregate with `Task.WhenAll` / `context.task_all`.
+    - **Async HTTP API**: the starter returns **202 Accepted** with a status-query URL, and the client polls. This solves the **230-second HTTP timeout**.
+    - **Monitor**: a recurring check with a durable timer until a condition is met.
+    - **Human interaction**: wait for an external event (approval) with a timeout (`wait_for_external_event` + a durable timer).
+    - **Aggregator**: entity functions that collect events into state.
+5. Orchestrator code must be **deterministic**: no `datetime.now()` (use `context.current_utc_datetime`), no direct I/O, no random values or GUIDs. Do I/O in **activities**. Orchestrators are **replayed** from history.
+6. Storage backends: Azure Storage (default), MSSQL, Netherite, and the managed **Durable Task Scheduler** (recommended for high throughput).

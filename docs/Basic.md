@@ -13,14 +13,33 @@ az extension add --name eventgrid --yes # Enable for Standard Tier namespace
 ```
 
 ## Authentication
-1. The authentication chain follows this order:
+1. `DefaultAzureCredential` tries credentials in order and uses the **first one that works**:
 
 - EnvironmentCredential: Reads AZURE_CLIENT_ID, AZURE_TENANT_ID, and AZURE_CLIENT_SECRET environment variables for service principal authentication.
 - WorkloadIdentityCredential: Authenticates using Kubernetes workload identity tokens.
 - ManagedIdentityCredential: Uses the Azure managed identity (system-assigned or user-assigned) attached to the compute resource.
-- AzureCliCredential: Authenticates using the account from az login.
-- AzureDeveloperCliCredential: Authenticates using the account from azd auth login.
-- AzurePowerShellCredential: Authenticates using the account from Connect-AzAccount.
+- Developer tools: Visual Studio / VS Code, **AzureCliCredential** (`az login`), **AzurePowerShellCredential** (`Connect-AzAccount`), **AzureDeveloperCliCredential** (`azd auth login`). The exact order of the developer tools differs slightly per language SDK, so don't memorise it. Do remember: **environment → workload identity → managed identity → developer tools**.
+
+2. Exam consequences:
+    - The **same code** works locally (your `az login`) and in Azure (managed identity), so you change no code.
+    - If `AZURE_CLIENT_SECRET` etc. are set in the app's environment, the **service principal wins over the managed identity**. Leftover env vars are a classic "why is it using the wrong identity" question.
+    - **User-assigned managed identity**: set **`AZURE_CLIENT_ID`** = the UAMI's client ID (or pass `managed_identity_client_id`). Otherwise, with several identities attached, it can't choose.
+    - In production, many teams use `ManagedIdentityCredential` directly (faster, more predictable).
+3. Token **scopes** to know:
+
+| Service | Scope / audience |
+| --- | --- |
+| Azure Resource Manager | `https://management.azure.com/.default` |
+| Key Vault | `https://vault.azure.net/.default` |
+| Storage | `https://storage.azure.com/.default` |
+| Azure Database for PostgreSQL | `https://ossrdbms-aad.database.windows.net/.default` |
+| Redis | `https://redis.azure.com/.default` |
+| Azure OpenAI / Foundry | `https://cognitiveservices.azure.com/.default` |
+| Service Bus / Event Hubs | `https://servicebus.azure.net/.default` / `https://eventhubs.azure.net/.default` |
+
+4. **Managed identity types**:
+    - **System-assigned**: tied to one resource's lifecycle (deleted with it), one per resource.
+    - **User-assigned**: a standalone resource, shareable across many apps, survives app deletion. Pick this when several apps need the same permissions, or the identity must exist **before** the app (e.g. to grant AcrPull before the first image pull).
 
 ## Azure Files
 1. Container App/Container Instances or Kubernetes can connect to Azure File directly. Because Azure Files operates as a managed SMB file share, it allows multiple containers within the exact same container group to mount the volume and read/write to the persistent storage simultaneously.
@@ -47,13 +66,26 @@ const client = new AppConfigurationClient(endpoint, new DefaultAzureCredential()
 
 Concept | Python Representation | Purpose
 --- | --- | ---
-Null Object | None | Represents missing, empty, or unassigned data.Null Character | '\0' | A specific character byte with the numeric value of 0.Empty String | "" | A string object containing zero characters.
+Null Object | None | Represents missing, empty, or unassigned data.
+Null Character | '\0' | A specific character byte with the numeric value of 0. App Configuration uses it as the "no label" filter.
+Empty String | "" | A string object containing zero characters.
 
 ## Network
 1. Application Gateway WAF is for HTTP(S) application-layer protection.
 
 ## Dedicated Private Network
-1. Azure App service requires a minimum of /24 but suggest /16 and a dedicated serverFarm if VNet integration is required.
+Each compute service needs its **own delegated subnet** for VNet integration:
+
+| Service | Subnet delegation | Size |
+| --- | --- | --- |
+| App Service / Functions (Premium, Dedicated) | `Microsoft.Web/serverFarms` | min **/28**, recommended **/26** (room to scale out) |
+| Functions Flex Consumption | `Microsoft.App/environments` | min /28 |
+| Container Apps (workload profiles env) | `Microsoft.App/environments` | min **/27** |
+| Container Apps (consumption-only env, legacy) | none (dedicated, empty) | min **/23** |
+| Container Instances | `Microsoft.ContainerInstance/containerGroups` | any size; no other resource types |
+| PostgreSQL flexible server (private access) | `Microsoft.DBforPostgreSQL/flexibleServers` | dedicated |
+
+- VNet integration is **outbound** (the app reaches private resources). For private **inbound** access, use a **private endpoint**.
 
 ## The Golden Rules for Azure CMK
 To immediately eliminate wrong answers on the exam, lock these rules into your mental map:

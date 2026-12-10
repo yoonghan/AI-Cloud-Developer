@@ -1,5 +1,83 @@
 # Azure Kubernetes Service
 
+!!! tip "Exam objectives"
+    *Deploy and manage applications to AKS by using **manifest files*** · *Monitor and troubleshoot solutions on AKS (and Container Apps) by inspecting **logs, events, and end-to-end connectivity***.
+
+## Manifests: the essentials
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inference-api
+  namespace: ai-workloads
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: inference-api }      # must match the template labels
+  template:
+    metadata:
+      labels: { app: inference-api }
+    spec:
+      containers:
+        - name: api
+          image: myregistry.azurecr.io/inference-api:1.4.2
+          ports: [{ containerPort: 8080 }]
+          resources:
+            requests: { cpu: "500m", memory: "1Gi" }   # used by the scheduler to place the pod
+            limits:   { cpu: "1",    memory: "2Gi" }   # memory over the limit = OOMKilled
+          env:
+            - name: OPENAI_ENDPOINT
+              valueFrom: { configMapKeyRef: { name: app-settings, key: OPENAI_ENDPOINT } }
+            - name: OPENAI_KEY
+              valueFrom: { secretKeyRef: { name: openai, key: api-key } }
+          readinessProbe: { httpGet: { path: /ready, port: 8080 } }
+          livenessProbe:  { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 30 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: inference-api, namespace: ai-workloads }
+spec:
+  type: ClusterIP
+  selector: { app: inference-api }        # routes to pods with this label
+  ports: [{ port: 80, targetPort: 8080 }] # service port → container port
+```
+- Apply and manage: `kubectl apply -f app.yaml` (declarative, idempotent), `kubectl delete -f app.yaml`, `kubectl get deploy,rs,pods,svc -n ai-workloads`.
+- Get credentials first: `az aks get-credentials -g rg -n myAKS`.
+- Rolling update by changing the image: `kubectl set image deployment/inference-api api=myregistry.azurecr.io/inference-api:1.5.0`, then `kubectl rollout status deployment/inference-api`. Roll back with **`kubectl rollout undo deployment/inference-api`**, and see revisions with `kubectl rollout history`.
+- Scale: `kubectl scale deployment inference-api --replicas=5`.
+- **GPU workloads**: a GPU node pool (`az aks nodepool add --node-vm-size Standard_NC6s_v3 --node-taints sku=gpu:NoSchedule`). Pods need a matching **toleration** plus `resources.limits: nvidia.com/gpu: 1`.
+- **KAITO** (Kubernetes AI Toolchain Operator) add-on: deploys open-source LLMs on AKS and provisions GPU nodes automatically.
+
+## Troubleshooting toolkit (exam objective)
+| Command | What you learn |
+| --- | --- |
+| `kubectl get pods -o wide` | Status (Pending, CrashLoopBackOff, ImagePullBackOff), restarts, node, pod IP |
+| `kubectl describe pod <pod>` | **Events** at the bottom: scheduling failures, image pull errors, probe failures, OOMKilled |
+| `kubectl logs <pod> [-c container]` | stdout/stderr. **`--previous`** shows logs of the crashed (previous) container instance |
+| `kubectl get events --sort-by=.lastTimestamp -n ns` | Namespace-wide event timeline |
+| `kubectl exec -it <pod> -- sh` | Shell inside: test DNS (`nslookup backend`) and connectivity (`curl http://backend.ns.svc.cluster.local`) |
+| `kubectl get endpointslices -l kubernetes.io/service-name=<svc>` | Does the Service actually have pod IPs behind it? |
+| `kubectl port-forward svc/<svc> 8080:80` | Test a service from your laptop, bypassing ingress |
+| `kubectl top pods` / `kubectl top nodes` | CPU/memory usage (metrics-server) |
+
+| Pod status / reason | Typical cause | Fix |
+| --- | --- | --- |
+| `Pending` | Not enough CPU/memory on nodes, no node matches a taint or selector, PVC not bound | Lower requests, add nodes or the cluster autoscaler, add a toleration |
+| `ImagePullBackOff` / `ErrImagePull` | Wrong image or tag, AKS has no **AcrPull** (`--attach-acr` missing), private registry without a pull secret | Fix the tag, `az aks update --attach-acr` |
+| `CrashLoopBackOff` | App exits on start: missing env var or secret, bad config, failing liveness probe | `kubectl logs --previous`, `describe` |
+| `OOMKilled` (exit code 137) | Memory above the **limit** | Raise the memory limit, fix the leak |
+| Running but no traffic | Service **selector doesn't match** pod labels, wrong `targetPort`, readiness probe failing | Check EndpointSlices, labels, ports |
+
+- **Container insights** (Azure Monitor add-on: `az aks enable-addons -a monitoring`) sends logs to Log Analytics. Key tables: **`ContainerLogV2`** (stdout/stderr), **`KubePodInventory`**, **`KubeEvents`**, **`KubeNodeInventory`**, `InsightsMetrics`. **Managed Prometheus + Managed Grafana** handle metrics.
+```kusto
+ContainerLogV2
+| where PodNamespace == "ai-workloads" and LogMessage has "error"
+| summarize count() by PodName, bin(TimeGenerated, 5m)
+
+KubeEvents
+| where Reason in ("BackOff", "Failed", "FailedScheduling", "OOMKilling")
+| project TimeGenerated, Namespace, Name, Reason, Message
+```
 
 ## Topology
 1. Need not to understand for exam
@@ -47,7 +125,7 @@ graph TD
 ```
 
 ## Authentication to talk with other resources.
-1. Need to use UAMI (User Access Management Identity) for authentication with Azure resources. In this case you need to:
+1. Need to use UAMI (User-Assigned Managed Identity) for authentication with Azure resources (**Microsoft Entra Workload ID**). In this case you need to:
     - Create a UAMI in Azure Portal. Note its Client ID and Resource ID.
     - Example UAMI command:
       ```bash
@@ -67,11 +145,12 @@ graph TD
         name: azure-workload-identity
         namespace: default
       ```
-    - Enable workload identity in AKS:
+    - Enable workload identity in AKS (needs the **OIDC issuer** too):
       ```
       az aks update \
         --resource-group myResourceGroup \
         --name myAKSCluster \
+        --enable-oidc-issuer \
         --enable-workload-identity \
         --attach-acr <acr-name>
       ```
@@ -108,7 +187,8 @@ graph TD
             # 2. REQUIRED: Run as the ServiceAccount we annotated in Step 1
             serviceAccountName: study-buddy-sa
       ```
-2. System-assigned managed identity does not work as it does not have Client ID.
+2. A system-assigned managed identity doesn't work for workload identity: federated credentials can only be added to a **user-assigned** identity (or an Entra app registration).
+    - Note: **Pod-managed identity (aad-pod-identity) is deprecated**. Workload identity replaced it. If an answer says "pod-managed identity", it's the old approach.
 3. Need to use workload identity for authentication with Azure resources.
 4. Service Principal (Client ID + Client Secret) do work, but is not recommended, it can be exposed.
 5. For repository, it needs to be specified in Kubernetes.
@@ -262,7 +342,7 @@ containers:
 ## Storage
 1. Link [Container Storage](https://learn.microsoft.com/en-us/azure/storage/container-storage/container-storage-introduction), [CSI](https://learn.microsoft.com/en-us/azure/aks/csi-storage-drivers?pivots=azure-disks)
 2. Volume to choose:
-    - CSI - legacy
+    - **CSI drivers** (Azure Disk `managed-csi`, Azure Files `azurefile-csi`, Blob): the standard, built-in way. Disk = ReadWriteOnce (one node), Files = ReadWriteMany (shared).
     - Azure Container Storage - Requires to be enabled `az aks update -n myAKSCluster -g myResourceGroup --enable-azure-container-storage ephemeralDisk`, then in YAML specify `storagePools` in `storageClass`.
 3. Choose Azure Container Storage for data-heavy AI workloads (like vector databases) because it pools underlying hardware—like lightning-fast local NVMe drives—into a unified, software-defined layer. It also bypasses standard Azure Disk attach/detach bottlenecks, enabling much faster pod failovers and volume scaling across your cluster.
 
@@ -272,7 +352,7 @@ containers:
 3. Can choose VM. AKS allows you to pick the exact Azure VM SKU (e.g., you specifically want Nvidia A100s, V100s, or T4s). ACA gives you "T-shirt sizes" for GPU profiles, which limits your hardware tuning capabilities.
 4. Support different node pools. 
 5. Support CSI storage.
-6. Support dapr.
+6. Full Kubernetes API: custom operators (KAITO, Istio), DaemonSets, network policies, any Helm chart. (Dapr is available on **both**: built-in on ACA, an extension on AKS, so it's not a differentiator.)
 
 ## Disadvantage compared to ACA
 1. More complicated setup and management.
@@ -441,31 +521,31 @@ Why Ingress? It is the sweet spot. It provides the exact Layer 7 HTTP routing, C
     D. Whitelist the AKS node public IP addresses in the ACR network rules so no auth is required.
 2) You want to use your organization's cloud identity accounts to control who can administer Kubernetes resources in your AKS cluster. Which approach is recommended now that Azure AD is rebranded?
     A. Create equivalent local Kubernetes users and map them to Microsoft Entra groups.
-    B. Integrate the cluster with Microsoft Entra ID (formerly Azure AD) and use Kubernetes RBAC tied to Entra principals.
+    B. *Integrate the cluster with Microsoft Entra ID (formerly Azure AD) and use Kubernetes RBAC tied to Entra principals.
     C. Use the cluster service principal as the single admin and share its credentials with operators.
     D. Rely only on Kubernetes RoleBindings without integrating Microsoft Entra ID.
 3. Your application running in AKS needs to access Azure Key Vault without storing long-lived credentials in pods. Which is the best, recommended pattern?
     A. Store a service principal secret in a Kubernetes Secret and mount it into pods.
-    B. *Use Workload Identity (Azure AD Pod-managed identities) so pods can obtain short-lived tokens to access Key Vault.
+    B. *Use Microsoft Entra Workload ID (the replacement for the deprecated pod-managed identities) so pods can obtain short-lived tokens to access Key Vault.
     C. Use imagePullSecrets to provide Key Vault credentials to pods.
     D. Copy secrets from Key Vault into Kubernetes Secrets and update them manually.
 4. You need to enforce Kubernetes NetworkPolicies in AKS so pods in one namespace cannot reach pods in another. Which configuration should you choose when creating the cluster?
     A) Use the kubenet network plugin and deploy Calico as a DaemonSet to enforce NetworkPolicies.
-    B) Use Azure CNI and select the Azure Network Policy option for the cluster.
+    B) *Use Azure CNI and select the Azure Network Policy option for the cluster (Calico or Cilium are also valid network policy engines).
     C) NetworkPolicies are not supported on AKS.
     D) Use Azure CNI with default routing; AKS will automatically isolate namespaces without further configuration.
 5. You want node pools to scale automatically based on pending pods. Which is the correct requirement and configuration for AKS cluster autoscaler?
     A) Cluster autoscaler works only with Availability Set-backed node pools; enable autoscaler and set the min/max for the node pool.
     B) No special configuration is needed; AKS autoscaler is on by default for all node pools.
-    C) Use Virtual Machine Scale Set (VMSS)-backed node pools and enable the cluster autoscaler for the node pool with appropriate min and max node counts.
+    C) *Use Virtual Machine Scale Set (VMSS)-backed node pools and enable the cluster autoscaler for the node pool with appropriate min and max node counts.
     D) AKS does not support autoscaling; you must write custom scripts to add/remove nodes.
 6. You want to collect container logs and performance metrics from an AKS cluster into Azure for alerting and troubleshooting. Which configuration is required?
     A) Install a third-party Fluentd daemonset and forward logs to Azure Monitor directly.
-    B) Enable Azure Monitor for containers (Container insights) and connect the cluster to a Log Analytics workspace.
+    B) *Enable Azure Monitor for containers (Container insights) and connect the cluster to a Log Analytics workspace.
     C) Configure each application to push logs to an Event Hub and then ingest into Azure Monitor.
     D) Enable diagnostic settings on the AKS resource; this alone will capture container stdout/stderr and metrics into Azure Storage.
 7. Your application must scale automatically when load increases. You want pods to scale based on CPU usage and the cluster to add nodes when there are not enough resources. Which combination should you use?
     A) Virtual Node + manual VMSS autoscale.
-    B) Horizontal Pod Autoscaler (HPA) for pods and Cluster Autoscaler (node autoscaler) for nodes.
+    B) *Horizontal Pod Autoscaler (HPA) for pods and Cluster Autoscaler (node autoscaler) for nodes.
     C) KEDA alone for both pod and node scaling.
     D) Use only VM scale set autoscale rules based on average CPU across VMs.    

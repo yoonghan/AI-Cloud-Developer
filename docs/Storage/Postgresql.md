@@ -1,14 +1,30 @@
 # PostgreSQL
+
+!!! tip "Exam objectives (Azure Database for PostgreSQL flexible server)"
+    Connect and query by using SDKs · model schemas and choose data types · indexing strategies to cut latency and **pgvector compute overhead** · configure compute/memory/storage for vector workloads · vector search + **RAG with metadata filters** · **connection optimization** (pooling, PgBouncer).
+
 1. Has predefined url <server-name>.postgres.database.azure.com
 2. Port 5432 for direct connection, need to configure on firewall
 3. Port 6432 for PGBounce
 4. Don't look for postgres, look for PostgreSQL in msdocs.
+
+## Networking
+1. Chosen **at server creation** and can't be switched later:
+    - **Public access**: firewall rules by IP range. The rule `0.0.0.0` - `0.0.0.0` means "Allow public access from any Azure service", which is broad, so be careful. You can add **private endpoints** to a public-access server.
+    - **Private access (VNet integration)**: the server is deployed into a **delegated subnet** (`Microsoft.DBforPostgreSQL/flexibleServers`) and needs a private DNS zone. There's no public endpoint.
+2. TLS is enforced by default (`require_secure_transport = ON`).
 
 ## Extensions
 1. *pgvector*: Enables vector data types and similarity search operations. You can store embeddings alongside relational data and perform approximate nearest neighbor searches. The "Implement vector search with Azure PostgreSQL" module covers pgvector in detail.
 2. *pg_trgm*: Provides trigram-based text similarity functions. Useful for fuzzy text matching, autocomplete features, and finding similar strings without exact matches.
 3. *hstore*: Adds a key-value data type for storing sets of key-value pairs within a single PostgreSQL value. Useful for semi-structured data that doesn't require the full flexibility of JSONB.
 4. Extensions need to be planned before creation. Determine whether your application needs vector similarity search (pgvector), full-text search, or geospatial capabilities (PostGIS).
+5. **Two-step enablement**, a very common exam question:
+    1. **Allow-list** the extension in the server parameter **`azure.extensions`** (portal → Server parameters, or `az postgres flexible-server parameter set --name azure.extensions --value vector,pg_trgm`).
+    2. Run `CREATE EXTENSION vector;` **in each database** that uses it.
+    - If you skip step 1, `CREATE EXTENSION` fails with "extension is not allow-listed".
+    - Some extensions (e.g. `pg_cron`, `pg_stat_statements`) also need **`shared_preload_libraries`** plus a **server restart**.
+6. Note the pgvector extension is called **`vector`** in SQL (`CREATE EXTENSION vector`), not `pgvector`.
 
 ## Compute Tier
 1. *Burstable*: Compute tier suitable for workloads with low to moderate CPU usage and intermittent traffic, offering cost-effective scaling for development and testing environments. The CPU is capped at a low baseline (e.g., 10%). When idle, it saves up "CPU credits." When you run a heavy query, it bursts to 100% until the credits run out, and then it heavily throttles you.
@@ -26,6 +42,10 @@ credential = DefaultAzureCredential()
 token = credential.get_token("https://ossrdbms-aad.database.windows.net/.default")
 # Use token.token as the password in your connection string
 ```
+    - **Microsoft Entra setup**:
+        - Enable Entra authentication on the server (Entra only, or PostgreSQL **and** Entra) and set an **Entra admin**.
+        - The Entra admin creates roles for other principals: `SELECT * FROM pgaadauth_create_principal('my-app-identity', false, false);`
+        - Connect with **username = the Entra principal's name** (user UPN, group name, or managed identity name) and **password = access token** for scope `https://ossrdbms-aad.database.windows.net/.default`.
 2. With PostgreSQL, the token you retrieve expires (usually in 1 hour). 
     - 2.1 **The Good**: If a connection is already open, PostgreSQL does not drop the active connection when the token expires.
     - 2.2 **The Bad**: If your application uses a Connection Pool (like PgBouncer or SQLAlchemy's connection pool), and the pool tries to open a new physical connection to the database 2 hours later using that original connection string, it will fail with an authentication error.
@@ -70,6 +90,27 @@ az postgres flexible-server parameter set \
     --name pgbouncer.enabled \
     --value true
 ```
+2. Built-in PgBouncer runs on the same server on **port 6432**. Apps only change the port, from 5432 to 6432.
+3. **Not available on the Burstable tier.** Use General Purpose or Memory Optimized.
+4. Default pool mode is **transaction** pooling: a server connection is handed back after every transaction. Session-level features (prepared statements across transactions, `SET` without `LOCAL`, advisory locks, `LISTEN`) may not behave as expected.
+5. Why: every PostgreSQL connection is a separate **process (~MBs of RAM)**, and `max_connections` depends on the SKU's memory. Serverless and container apps that open many short connections exhaust it. Error: `FATAL: remaining connection slots are reserved` / `too many clients`.
+
+## Connection optimization (exam objective)
+1. **Reuse connections**: create an application-side **pool** once (psycopg `ConnectionPool`, SQLAlchemy engine, node-postgres `Pool`, Npgsql pooling) instead of `connect()` per request.
+2. Put **PgBouncer** in front when many app instances or replicas connect (Functions, Container Apps, AKS pods): it multiplexes thousands of client connections onto a few server connections.
+3. Keep the app in the **same region** (and VNet) as the server, and use **private access** to lower latency.
+4. **Batch** writes: `executemany`, multi-row `INSERT`, or `COPY` (fastest) for bulk embedding loads.
+5. With Entra tokens, the pool must request a **fresh token for each new physical connection** (tokens expire after ~1 hour), e.g. a password callback or connection factory.
+6. Use **read replicas** (or the read virtual endpoint) to offload read-heavy retrieval queries.
+
+```python
+# psycopg 3 pool, created once at startup
+from psycopg_pool import ConnectionPool
+pool = ConnectionPool(conninfo="host=myserver.postgres.database.azure.com port=6432 dbname=rag user=app sslmode=require", min_size=2, max_size=10)
+
+with pool.connection() as conn:
+    rows = conn.execute("SELECT id, title FROM documents ORDER BY embedding <=> %s LIMIT 5", (query_vec,)).fetchall()
+```
 
 ## Data types for AI applications
 1. JSONB: Stores JSON data in a binary format that supports indexing and efficient querying. Use JSONB when data structure varies between records, you need to store nested objects or arrays, or schema flexibility is more important than strict typing. You can query JSONB fields using PostgreSQL's JSON operators.
@@ -84,14 +125,18 @@ az postgres flexible-server parameter set \
 3. COALESCE - defaults null values (title, 'Untitled')) 
 4. Recursive - read https://learn.microsoft.com/en-us/training/modules/build-query-azure-database-postgresql/5-query-data?pivots=text
 5. CONFLICT - `ON CONFLICT (user_id, preference_key) DO UPDATE SET preference_value = EXCLUDED.preference_value, updated_at = CURRENT_TIMESTAMP;`
-6. JSONB - is json 
-    - -&gt; to extract a JSON element as JSON
-    - -&gt;&gt; to extract it as text (for comparisons and display).
-    - &gt; returns JSON 
-    - &gt;&gt; returns text
-    - Example 'metadata->>'status' extracts the status field as text, while checkpoint_data#>>'{results,0,score}' navigates a nested path to get a specific value.
-    - ? checks existance
-    - @> test containment
+6. JSONB - is json
+
+    | Operator | Returns | Example |
+    | --- | --- | --- |
+    | `->` | JSON element (jsonb) | `metadata->'author'` |
+    | `->>` | **text** (use for comparisons/display) | `metadata->>'status' = 'done'` |
+    | `#>` | jsonb at a path | `data#>'{results,0}'` |
+    | `#>>` | text at a path | `data#>>'{results,0,score}'` |
+    | `?` | key exists? | `metadata ? 'priority'` |
+    | `@>` | contains? (uses a **GIN** index) | `metadata @> '{"status":"completed"}'` |
+
+    - Index JSONB with **GIN**: `CREATE INDEX ON documents USING gin (metadata);` speeds up `@>`, `?`. For one hot key, use an expression B-tree index: `CREATE INDEX ON documents ((metadata->>'category'));`
     - `WHERE checkpoint_data @> '{"status": "completed"}'`, or `WHERE metadata ? 'priority'`
     - jsonb_array_elements is for array to extract
 7. RETURNING returns value
@@ -127,11 +172,11 @@ FROM items
 ORDER BY embedding <=> @query 
 LIMIT 5;  
 
-/* CosmosDB 
-SELECT TOP 5 c.id, VectorDistance(c.embedding, @query) AS score 
-FROM c 
+/* CosmosDB
+SELECT TOP 5 c.id, VectorDistance(c.embedding, @query) AS score
+FROM c
 ORDER BY VectorDistance(c.embedding, @query)
-*
+*/
 
 ```
 
@@ -167,7 +212,9 @@ VALUES
 4. Policy types:
     - <=> = Cosine Distance (Use this for OpenAI text-embedding-3-small/large).
     - <-> = Euclidean Distance (L2) (Use this if you are doing spatial math or older models).
-    - <#> = Inner Product.
+    - <#> = Inner Product. It returns the **negative** inner product, so `ORDER BY ... ASC` still puts the best match first.
+    - All three return a **distance (smaller = more similar)**, so always `ORDER BY ... ASC`. Cosine **similarity** = `1 - (a <=> b)`.
+    - The operator must match the index's operator class (`vector_cosine_ops` ↔ `<=>`, `vector_l2_ops` ↔ `<->`, `vector_ip_ops` ↔ `<#>`). Otherwise the index is **ignored** (Seq Scan).
 ```sql
 SELECT id, title, embedding <-> '[0.0123, -0.0456, ...]'::vector AS distance
 FROM documents
@@ -177,7 +224,8 @@ LIMIT 10;
 5. Vector types:
     - vector = 32bit
     - halfvec = 16bit
-    - sparsevec = smart, it stores only vector with non 0. * HNSW indexes on sparsevec columns support up to 1,000 non-zero elements. I
+    - sparsevec = smart, it stores only vector with non 0. * HNSW indexes on sparsevec columns support up to 1,000 non-zero elements.
+    - **Index dimension limits**: HNSW/IVFFlat indexes on `vector` support up to **2,000** dimensions, and on `halfvec` up to **4,000**. So `text-embedding-3-large` (**3,072** dims) can't be indexed as `vector`: store it as `halfvec(3072)` (or index a `::halfvec` expression), or request fewer dimensions from the model. `halfvec` also **halves** the storage and memory of the index with very little loss of recall.
 6. Vector index have to match with data type, eg
 ```sql
     -- halfvec type, halfvec index
@@ -290,7 +338,14 @@ VACUUM FULL documents;
     - The index exists and is valid
     - The table has enough rows (PostgreSQL might choose a sequential scan for small tables)
     - The LIMIT clause is present (indexes are most effective with ORDER BY and LIMIT)
-3. Vector should be changed frequently if there are insert/update. 
+3. Vector should be changed frequently if there are insert/update.
+4. **IVFFlat centroids are computed at build time.** After large data changes, recall degrades, so `REINDEX INDEX CONCURRENTLY ...`. Build IVFFlat **after** loading data (it can't be built usefully on an empty table). HNSW adapts to inserts.
+5. Speed up index builds: raise `maintenance_work_mem` (the graph should fit in memory) and `max_parallel_maintenance_workers`. Use `CREATE INDEX CONCURRENTLY` to avoid blocking writes.
+6. **Filtered vector search (RAG with metadata)**: `WHERE category = 'legal' ORDER BY embedding <=> $1 LIMIT 5`. With an approximate index the filter is applied **after** the index returns `ef_search` candidates, so you can get **fewer than LIMIT rows**. Fixes:
+    - raise `hnsw.ef_search` (or `ivfflat.probes`)
+    - enable **iterative index scans** (pgvector 0.8+: `SET hnsw.iterative_scan = relaxed_order;`)
+    - a **partial index** per hot filter value (`CREATE INDEX ... WHERE category = 'legal'`)
+    - B-tree index on the filter column + partitioning by tenant or category
 
 ```sql
 CREATE INDEX documents_embedding_idx ON documents
@@ -348,6 +403,20 @@ const insertQuery = `
 ##
 ```
 
+3. Other `azure_ai` capabilities:
+    - `azure_openai.create_embeddings(deployment, text)`: embeddings inside SQL (great for `UPDATE ... SET embedding = ...` back-fills or triggers)
+    - `azure_cognitive.*`: language services (sentiment, key phrases, summarization, PII detection)
+    - `azure_ml.*`: call Azure Machine Learning online endpoints
+    - Prefer **managed identity** over storing `subscription_key` in the database.
+
+## Compute & storage sizing for vector workloads (exam objective)
+1. **HNSW indexes should fit in RAM** (`shared_buffers` + OS cache). If they don't, queries go to disk and latency jumps. Choose **Memory Optimized** (E-series) for large vector sets.
+2. Estimate index size: vectors × dimensions × 4 bytes (`vector`) or 2 bytes (`halfvec`), plus graph overhead (HNSW roughly 1.5–2× that).
+3. Ways to cut memory and compute: `halfvec`, fewer dimensions (e.g. `text-embedding-3-small` at 1,536 or a reduced `dimensions` value), **DiskANN** (keeps most of the graph on SSD, with quantization), and partitioning large tables.
+4. Storage: **Premium SSD v2** gives independently tunable IOPS and throughput. Enable **storage autogrow** to avoid the server going read-only when the disk fills up.
+5. Scaling compute (vCores) needs a **restart** (short downtime). Storage can only grow, never shrink.
+6. Check with `EXPLAIN (ANALYZE, BUFFERS)`: lots of `shared read` (instead of `shared hit`) means the index isn't cached, so get more memory.
+
 ## Basic DB stuffs
 1. DELETE CASCADE
 2. Foreign keys
@@ -355,7 +424,7 @@ const insertQuery = `
 4. LIMIT with conditional offset
 
 ## Geolocation and Disaster Recovery (DR)
-1. It's a primary, standby database architecture. One needs to be dormant. There is also a primary, secondary(read-only) and Azure let's 5 readonly, catch is that the url has to be handled with code (no unified url).
+1. It's a primary, standby database architecture. One needs to be dormant. You can also add **up to 5 read replicas** (read-only). Each replica has its own hostname, but **virtual endpoints** give you a stable **writer endpoint** and **reader endpoint**, so after a replica is promoted the app doesn't need a new connection string.
 2. High Availability (Same Region)
     - If you enable High Availability, Azure provisions a second standby PostgreSQL server in a different Availability Zone within the same region (e.g., Zone 1 and Zone 2). It uses Synchronous Replication. If the primary VM crashes, Azure automatically repoints your connection string to the standby server with zero data loss.
 3. Disaster Recovery (Cross-Region Backups)
@@ -427,6 +496,6 @@ Layer 0 (Base Data)  [Node A] -> [B] -> [F] -> [G] -> [K] -> [Node Z]
 | ivfflat.probes | IVFFlat | Query Execution | Number of buckets searched per query | 1 default (increase for higher recall) |
 | m | HNSW | Index Creation | Max graph connections per node | 16 (8–64 depending on accuracy/RAM) |
 | ef_construction | HNSW | Index Creation | Search depth used during graph building | 64 (128–256 for higher graph quality) |
-| hnsw.ef_search | HNSW	| Query Execution | Dynamic candidate pool during search |
+| hnsw.ef_search | HNSW	| Query Execution | Dynamic candidate pool during search | 40 default (must be ≥ LIMIT; raise for recall) |
 
     

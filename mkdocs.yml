@@ -51,9 +51,13 @@ nav:
     - MessagingSystem/ServiceBus.md
   - General:
     - General/ArtificialIntelligence.md
-    - General/AzureConative.md
+    - General/AzureCognitive.md
     - General/DevOps.md
-  - Exam: 
+  - Exam:
+    - Exam_Preparation/StudyPlan.md
+    - Exam_Preparation/Questions-Topics.md
+    - Exam_Preparation/Questions-Storage.md
+    - Exam_Preparation/Questions-Configuration.md
     - Exam_Preparation/Notes.md
     - Exam_Preparation/Labs.md
 markdown_extensions:

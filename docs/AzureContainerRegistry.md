@@ -1,11 +1,17 @@
 # Azure Container Registry (ACR)
 
+!!! tip "Exam objectives"
+    *Build, store, version, and manage container images by using ACR* · *Build and run images by using **ACR Tasks***
+
 ## SKU Tiers
-1. Premium tier allows: 
+1. Premium tier allows:
     - geo-replication
-    - private network access
+    - private network access (private endpoints, firewall rules)
     - Customer Managed Keys
-2. Basic and Standard are the same aside from storage factor. see [link](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-skus)
+    - retention policy for untagged manifests, tokens & scope maps at scale, connected registry
+2. Basic and Standard are the same aside from storage factor (and throughput / webhook counts). see [link](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-skus)
+3. Registry name: 5–50 alphanumeric characters, globally unique, login server `<name>.azurecr.io`. Log in locally with `az acr login --name <name>`.
+4. **Geo-replication** (Premium): one registry name, replicas in several regions, so pulls come from the closest region and a regional outage doesn't stop deployments. Pushes replicate automatically.
 
 ## RBAC + ABAC
 
@@ -28,6 +34,10 @@ How They Work Together in ACR
 2. User-assigned managed identity for ACR
 3. Admin enabled, using username/password. Please enable `az acr update --name myregistry --admin-enabled true`
 4. Service principal `az ad sp create-for-rbac --name $SERVICE_PRINCIPAL_NAME --scopes $ACR_REGISTRY_ID --role acrpull`, by creating service principal that ties to the ACR id.
+5. **Admin user**: one username/password with **full push/pull on the whole registry**. Disabled by default. Only for quick tests (some older scenarios require it); the exam answer is almost never "enable admin user".
+6. **Tokens + scope maps**: non-Entra credentials limited to **specific repositories and actions** (e.g. pull only `team-a/*`). Use them for IoT devices or external CI systems that can't use Entra ID.
+7. **Anonymous pull** (Standard/Premium): public read access to the whole registry.
+8. Built-in roles: **AcrPull** (pull), **AcrPush** (push + pull), **AcrDelete**, **AcrImageSigner**. Owner/Contributor can also push/pull. *Reader* can't pull.
 
 ## Namespace
 1. Support namespace. E.g. `production/myapp`, `staging/myapp`, `test/myapp`.
@@ -35,21 +45,31 @@ How They Work Together in ACR
 ## Tagging
 1. repository:tag. E.g. `myapp:v1`, `myapp:v1.0.2`, `myapp:stable`.
 2. repository@digest. E.g. `myapp@sha256:<digest>`.
-3. latest is a special tag, always pointing to the latest image.
+3. `latest` is **not** special. It's just the **default tag** used when you don't specify one. It doesn't automatically point to the newest image, so avoid it in production deployments.
+4. Tags are **mutable** (can be moved to a new image). Digests are **immutable**.
 
 ## Layers
 1. Docker image is composed of layers. This architecture is special as if a Node knows a layer is already cached, it does not have to download the layer again. E.g. the base image of `ubuntu:latest` is the same for all architectures.
 
 ## Commands
-1. `az acr build --registry myregistry --image inference-api:v1.0.0` .
-2. Supports:
+1. `az acr build --registry myregistry --image inference-api:v1.0.0 .`. The trailing `.` is the **build context** (the folder with the Dockerfile, which is uploaded). This is a **quick task**: it builds in Azure, so you don't need Docker installed locally, and pushes to the registry.
+    - `--file` for a non-default Dockerfile, `--platform linux/arm64` for another architecture, `--no-push` to only build.
+    - `az acr run --registry myregistry --cmd '$Registry/myimage:v1 python test.py' /dev/null` runs a container command in ACR.
+2. **Three kinds of ACR Tasks**:
+    - **Quick task**: `az acr build` / `az acr run`, on demand.
+    - **Automatically triggered task** (`az acr task create`): on **source code commit** (GitHub/Azure Repos, needs a PAT), **base image update**, or a **schedule** (timer, cron).
+    - **Multi-step task**: a YAML file (`acr-task.yaml`) with `build`, `push`, `cmd` steps, run via `az acr run -f acr-task.yaml .` or a task.
+3. Supports:
     - Build context from GitHub
     - Multi-step build
     - Schedule with `--schedule "0 0 * * *"`
     - Webhook
     - Base image trigger - When you update a base image like python:3.11 or a custom PyTorch image in your registry, ACR detects the change and rebuilds all images that specify that base image in their Dockerfile FROM statement. This automation ensures your application images receive security patches and updates from base images without manual intervention.
-3. Layer caching: ACR Tasks cache layers between builds. Order Dockerfile instructions to maximize cache hits by placing frequently changing instructions late in the file.
-4. Multi-steps is to automate multi-stage builds in Dockerfile:
+4. Layer caching: ACR Tasks cache layers between builds. Order Dockerfile instructions to maximize cache hits by placing frequently changing instructions late in the file.
+5. Useful task commands: `az acr task run --name <task>` (run now), `az acr task list-runs`, `az acr task logs --run-id <id>`, `az acr task credential add` (extra registries).
+6. Run variables in YAML: `{{.Run.ID}}` (unique run ID, great as a unique tag), `{{.Run.Registry}}` (login server), `$Registry` alias.
+7. **Import** images from Docker Hub, MCR, or another ACR **without Docker**: `az acr import --name myregistry --source docker.io/library/python:3.12 --image base/python:3.12`. Used to copy base images in and avoid Docker Hub rate limits.
+8. Multi-steps is to automate multi-stage builds in Dockerfile:
 
 ```bash
 az acr task create \
@@ -83,8 +103,14 @@ az acr repository update \
     --image inference-api:v1.2.0 \
     --write-enabled false
 
-az acr tag myImage azure.io/hello:v1 //image to where + tag
+# (there is no "az acr tag" command: tag locally with docker, or use az acr import to re-tag inside ACR)
+docker tag myimage myregistry.azurecr.io/hello:v1
+docker push myregistry.azurecr.io/hello:v1
 ```
+6. Managing images:
+    - `az acr repository list --name myregistry`, `az acr repository show-tags --name myregistry --repository inference-api`
+    - `az acr repository show-manifests` / `az acr manifest list-metadata` (digests, untagged images)
+    - `az acr repository delete --name myregistry --image inference-api:v1` deletes the manifest (and all tags that point to it). `az acr repository untag` removes just one tag.
 
 ### Versioning stable
 1. Stable only a name, nothing more. But meaning means it's tested compared to **latest**.

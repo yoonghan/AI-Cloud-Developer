@@ -1,5 +1,21 @@
 # Azure Redis
-1. Port 6380 for TLS (encrypted, default), 6379 for non-TLS (disabled by default in Azure).
+
+!!! tip "Exam objectives (Integrate **Azure Managed Redis** in AI solutions)"
+    1. Implement data operations, including **caching, expiration, and invalidation**
+    2. Implement **vector indexing** to enable similarity search
+
+1. Port 6380 for TLS (encrypted, default), 6379 for non-TLS (disabled by default in Azure). These are **Azure Cache for Redis** (classic) ports.
+2. **Azure Managed Redis (AMR)** uses port **10000** (TLS) and the hostname `<name>.<region>.redis.azure.net`.
+
+## Azure Managed Redis vs Azure Cache for Redis
+1. **Azure Managed Redis** is the current offering. It runs Redis Enterprise software and includes the modules: **RediSearch (vector search)**, RedisJSON, RedisBloom, RedisTimeSeries.
+2. **Azure Cache for Redis** (Basic/Standard/Premium/Enterprise) is being **retired**. New designs should use Azure Managed Redis; expect exam questions to say "Azure Managed Redis".
+3. Vector search needs the **RediSearch** module, so on Azure that means **Azure Managed Redis** (or legacy Enterprise). Basic/Standard/Premium Azure Cache for Redis **can't** do vector search.
+4. Modules must be selected **at creation time**.
+5. **Clustering policy** (set at creation):
+    - **Enterprise**: one endpoint, and the proxy handles routing, so no CROSSSLOT for multi-key commands. Works with non-cluster-aware clients. **Required for RediSearch** in most configurations.
+    - **OSS**: the client connects to shards directly (cluster-aware client needed). Highest throughput, but CROSSSLOT rules apply.
+6. **High availability** is on by default (replica in another zone where supported). Turning it off is for dev/test only.
 
 ## Cache Use Cases
 1. **Data Cache**: In-memory database query caching.
@@ -7,6 +23,19 @@
 3. **Session Store**: User web sessions across microservices.
 4. **Semantic Cache**: Store prompt vector embeddings and LLM answers to bypass repeat OpenAI calls.
 5. **Cache-aside**: Best with distributed lock (or request coalescing) so only one request recomputes the value
+
+## Caching patterns & invalidation (exam objective)
+1. **Cache-aside (lazy loading)**: read from the cache; on a miss read the database, `SET key value EX ttl`, then return. The most common pattern and the default exam answer.
+2. **Write-through**: write the database and the cache together, so the cache is always fresh. Writes are slower.
+3. **Write-behind**: write to the cache and persist to the database asynchronously. Fast, but you can lose data.
+4. Invalidation strategies:
+    - **TTL / expiration**: simplest; accepts staleness up to the TTL. `SET key val EX 300` is atomic. Prefer it over `SET` followed by `EXPIRE`, which leaves a key with no TTL if the app crashes between the two.
+    - **Explicit delete on write**: when the source data changes, `DEL`/`UNLINK` the key (`UNLINK` frees memory asynchronously).
+    - **Event-driven**: a Cosmos DB change feed, Event Grid, or Service Bus message triggers a function that deletes or updates the key.
+    - **Versioned keys**: put a version in the key (`product:42:v7`). Bump the version so old keys become unused and expire.
+5. **Cache stampede** (thundering herd): a hot key expires and 1,000 requests hit the database at once. Fixes: lock (`SET lock:key 1 NX EX 10`), early refresh, and **TTL jitter** (random offset so keys don't expire together).
+6. Important: setting a new value with plain `SET` **removes the existing TTL** unless you pass `EX`/`KEEPTTL`.
+7. Semantic cache invalidation: give cached LLM answers a TTL, and delete them when the source documents are re-embedded.
 
 ## Architecture & Sharding (CROSSSLOT)
 1. **Hash Slots**: Redis Clusters horizontally partition data across 16,384 Hash Slots (`0` to `16383`).
@@ -42,17 +71,30 @@ $token = (az account get-access-token --tenant $tenantId --resource $resource).a
 # Get Managed Identity Principal ID (for username)
 $identity = az identity show --name "<your-managed-identity-name>" --resource-group "<your-resource-group>" --query "principalId" -o tsv
 
-# Redis Connection String Format
-# "<redis-host>:6379,password=<access-token>,ssl=True,identity=<principal-id>"
-$redisConnectionString = "<redis-hostname>.redis.cache.windows.net:6379,password=$token,ssl=True,identity=$identity"
+# Redis Connection String Format (TLS port: 6380 for Azure Cache for Redis, 10000 for Azure Managed Redis)
+# "<redis-host>:6380,password=<access-token>,ssl=True,user=<principal-id>"
+$redisConnectionString = "<redis-hostname>.redis.cache.windows.net:6380,password=$token,ssl=True,user=$identity"
+```
+
+In code, use the **Entra ID helper libraries** (`redis-entraid` for Python, `@redis/entraid` for Node.js, `Microsoft.Azure.StackExchangeRedis` for .NET). They **refresh the token automatically** before it expires (~1 hour). A hand-fetched token used as a static password breaks reconnection later, the same issue as with PostgreSQL.
+
+```python
+from redis import Redis
+from redis_entraid.cred_provider import create_from_default_azure_credential
+
+provider = create_from_default_azure_credential(("https://redis.azure.com/.default",))
+r = Redis(host="myamr.eastus.redis.azure.net", port=10000, ssl=True, credential_provider=provider)
 ```
 
 2. **Username**: Set to the Principal ID / Object ID of the Managed Identity.
 3. **Password**: Access token fetched via `DefaultAzureCredential`.
-4. **Built-in Azure RBAC Data Roles**:
-    - **Redis Data Owner**: Full administrative & data access.
-    - **Redis Data Contributor**: Read, write, and delete keys (no admin config changes).
-    - **Redis Data Reader**: Read-only access (ideal for caching read-only LLM results). Read-only commands (GET, MGET, HGET, etc.).
+4. **Built-in data access policies** (Redis-level permissions assigned to an Entra user or identity, *not* regular Azure RBAC role assignments):
+    - **Data Owner**: Full administrative & data access.
+    - **Data Contributor**: Read, write, and delete keys (no admin config changes).
+    - **Data Reader**: Read-only access (ideal for caching read-only LLM results). Read-only commands (GET, MGET, HGET, etc.).
+    - You can create **custom access policies** using Redis ACL syntax (e.g. `+@read ~cache:*`) on Azure Cache for Redis.
+5. **Access keys** can (and should) be **disabled** once Entra ID works.
+6. Network: **private endpoint** (recommended) or public access with firewall rules. Use TLS 1.2+.
 ## High Availability & Disaster Recovery
 1. Replica needs to be Manually waited
 2. **Active-Passive (Primary/Replica)**: Standard in **Standard & Premium** tiers. 1 primary handles reads/writes, 1 passive replica syncs asynchronously for automatic failover.
@@ -84,11 +126,12 @@ Categorized by Hardware & Resource Allocation (Memory vs CPU ratio):
 
 ## Commands
 1. [Commands](https://learn.microsoft.com/en-us/training/modules/implement-data-operations-azure-managed-redis/4-implement-data-operations?pivots=text)
-2. hGet!= mGet, both can fetch multiple keys
-    - mGet: you need to provide list of keys. mGet(['user:0001:name', 'user:0002:name'])
-    - hGetAll: you need to provide hash key, and return all fields and values. hGetAll('user:0001')
-    - hmGet: you need to provide hash key, and one field. hmGet('user:0001', ['name', 'role'])    
-    - hGet: you need to provide hash key, and list of fields. hGet('user:0001', 'name')
+2. hGet != mGet:
+    - mGet: several **string keys** in one call. mGet(['user:0001:name', 'user:0002:name'])
+    - hGetAll: one hash key, returns **all** fields and values. hGetAll('user:0001')
+    - hmGet: one hash key, a **list of fields**. hmGet('user:0001', ['name', 'role'])
+    - hGet: one hash key, **one field**. hGet('user:0001', 'name')
+    - Note: Redis TTL applies to the **whole key**. You can't expire a single hash field with `EXPIRE` (Redis 7.4+ adds `HEXPIRE` for fields).
 3. Expire
     - expire: set expire time. r.expire('user:1002:preferences', 300) - expires in 300 seconds
     - expireAt: set expire time at specific time. r.expireAt('user:1002:preferences', 1758227800)
@@ -100,9 +143,10 @@ Categorized by Hardware & Resource Allocation (Memory vs CPU ratio):
         - maxmemory-samples: Default is 5.
     - Set `maxmemory-policy` to either
         - allkeys-lru: Evicts the least recently used keys out of all keys when memory is full. Best for pure cache instances.
-        - volatile-lru: Evict LRU keys with TTL set.
-        - allkeys-lrm: Evict least recently modified keys
-        - volatile-lrm: Evict LRM keys with TTL set
+        - volatile-lru: Evict LRU keys with TTL set. **This is the Azure default.**
+        - allkeys-lrm / volatile-lrm (least recently *modified*): only in very new Redis versions; unlikely on the exam. Know the classic list instead:
+          `noeviction`, `allkeys-lru`, `allkeys-lfu`, `allkeys-random`, `volatile-lru`, `volatile-lfu`, `volatile-random`, `volatile-ttl`.
+    - With `noeviction`, writes fail with an **OOM error** when memory is full. With `volatile-*` policies and **no keys that have a TTL**, it behaves like `noeviction`. Both are classic exam traps.
 5. Least Frequently Used (LFU) 
     - LRU eviction removes keys that have not been accessed recently.
     - to enable set `maxmemory 2gb`
@@ -116,7 +160,7 @@ Categorized by Hardware & Resource Allocation (Memory vs CPU ratio):
         factor=100: About 11 after 1,000 hits and 49 after 100,000 hits
         ```
     - Set `maxmemory-policy` to either
-        - allkeys-lfu: Evicts the least recently used keys out of all keys when memory is full. Best for pure cache instances.
+        - allkeys-lfu: Evicts the least **frequently** used keys out of all keys when memory is full. Best when some keys are hot and others cold.
         - volatile-lfu: Evict LFU keys with TTL set.
 6. All LFU, LFM and LFU needs to be resetted with new expiry if doesn't want to be evicted. All these policy are based on memory.
 7. If there are plans that you want to cache Big memory data, and some are small. Then a new cluster to control both(one for big memory cache, one for smaller) are better approach, as all these LFU, LFM starts to evict small memory keys frequently.
@@ -227,6 +271,8 @@ console.log('Pipelined batch complete. Responses:', results);
 ```
 2. Transaction
 ```javascript
+// WATCH makes the transaction optimistic: if the key changes before EXEC, EXEC aborts
+await client.watch('user:session:101');
 const currentStatus = await client.get('user:session:101');
 
 if (currentStatus === 'active') {
@@ -313,6 +359,22 @@ redis_client.json().set(
     - Vector storage is numeric array
 
 ## AI Query
+
+### Creating the vector index (FT.CREATE)
+```
+FT.CREATE idx:docs ON HASH PREFIX 1 doc:
+  SCHEMA
+    title TEXT
+    category TAG
+    price NUMERIC
+    embedding VECTOR HNSW 6 TYPE FLOAT32 DIM 1536 DISTANCE_METRIC COSINE
+```
+- `ON HASH | JSON` + `PREFIX`: which keys are indexed. Indexing is **automatic**: any key written later with that prefix is indexed, so you don't re-run anything.
+- `VECTOR <FLAT|HNSW> <count of args> TYPE ... DIM ... DISTANCE_METRIC ...`. `DIM` must equal the embedding model's output size, otherwise the document is **not indexed** (silently skipped). Check `FT.INFO` → `hash_indexing_failures`.
+- In a **HASH**, the vector is stored as **raw bytes** (`np.array(..., dtype=np.float32).tobytes()`). In **JSON**, it's a numeric array, with the path in the schema `$.embedding AS embedding`.
+- Field types: `TEXT` = full-text search, `TAG` = exact match filters (`@category:{legal}`), `NUMERIC` = ranges (`@price:[10 50]`).
+- HNSW tuning: `M`, `EF_CONSTRUCTION` (build time) and `EF_RUNTIME` (query time), the same ideas as pgvector.
+- The returned `score` is a **distance**: for COSINE, `0` = identical and smaller = more similar. Sort ascending.
 
 
 | Feature  | FLAT Index | HNSW Index |
@@ -443,7 +505,7 @@ Dialect 4 | RediSearch 2.8+ (Fuzzy search and more)
 ## AI Difference, between RAG and In-Memory Caching
 
 ## Store
-1. HSNW
+1. HNSW
 2. FLAT
 
 ### RAG (Cosmos DB)
