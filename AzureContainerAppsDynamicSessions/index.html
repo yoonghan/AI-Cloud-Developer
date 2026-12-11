@@ -1,0 +1,2398 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Han">
+      
+      
+        <link rel="canonical" href="https://yoonghan.github.io/AI-Cloud-Developer/AzureContainerAppsDynamicSessions/">
+      
+      
+        <link rel="prev" href="../AzureContainerApps/">
+      
+      
+        <link rel="next" href="../AzureKubernetes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Azure Container Apps Dynamic Sessions - AI Developer, covering both AI-200 and AI-103</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="azure" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#azure-container-apps-dynamic-sessions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="AI Developer, covering both AI-200 and AI-103" class="md-header__button md-logo" aria-label="AI Developer, covering both AI-200 and AI-103" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Developer, covering both AI-200 and AI-103
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Azure Container Apps Dynamic Sessions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="azure" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="azure" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../Basic/" class="md-tabs__link">
+          
+  
+  
+  Topics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Storage/CosmosDb/" class="md-tabs__link">
+          
+  
+  
+  Storage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Configuration/AppConfiguration/" class="md-tabs__link">
+          
+  
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Monitoring/Telemetry/" class="md-tabs__link">
+          
+  
+  
+  Monitoring
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../MessagingSystem/EventGrid/" class="md-tabs__link">
+          
+  
+  
+  MessagingSystem
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../General/ArtificialIntelligence/" class="md-tabs__link">
+          
+  
+  
+  General
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Exam_Preparation/StudyPlan/" class="md-tabs__link">
+          
+  
+  
+  Exam
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="AI Developer, covering both AI-200 and AI-103" class="md-nav__button md-logo" aria-label="AI Developer, covering both AI-200 and AI-103" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI Developer, covering both AI-200 and AI-103
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AzureContainerRegistry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Registry (ACR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AzureAppServices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure App services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AzureContainerInstance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Instance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AzureContainerApps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Apps (ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Apps Dynamic Sessions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Apps Dynamic Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overall-tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overall (TL;DR)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key concepts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#session-pool-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session pool types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security-and-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security and isolation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-session-pool-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a session pool (CLI)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calling-the-session-rest-code-interpreter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calling the session (REST, code interpreter)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#framework-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Framework integration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typical-exam-traps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typical exam traps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AzureKubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Kubernetes Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AzureFoundry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Foundry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AzureFunctions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Storage/CosmosDb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosmos DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Storage/Postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Storage/Redis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/AppConfiguration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Application Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/KeyVault/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Vault
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitoring
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Monitoring/Telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open telemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Monitoring/Monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MessagingSystem
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MessagingSystem
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MessagingSystem/EventGrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MessagingSystem/EventHub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MessagingSystem/ServiceBus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Bus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    General
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../General/ArtificialIntelligence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artificial Intelligence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../General/AzureCognitive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Cognative
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../General/DevOps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exam
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exam
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exam_Preparation/StudyPlan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-200 15-Day Study Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exam_Preparation/Questions-Topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Topics (Containers, App Service, Functions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exam_Preparation/Questions-Storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Storage (Cosmos DB, PostgreSQL, Redis)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exam_Preparation/Questions-Configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Configuration (App Configuration, Key Vault)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exam_Preparation/Notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exam Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exam_Preparation/Labs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overall-tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overall (TL;DR)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key concepts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#session-pool-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session pool types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security-and-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security and isolation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-session-pool-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a session pool (CLI)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calling-the-session-rest-code-interpreter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calling the session (REST, code interpreter)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#framework-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Framework integration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typical-exam-traps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typical exam traps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="azure-container-apps-dynamic-sessions">Azure Container Apps Dynamic Sessions</h1>
+<div class="admonition tip">
+<p class="admonition-title">Module</p>
+<p><strong>Run AI-generated code securely in Azure Container Apps dynamic sessions.</strong> You will need it when an LLM or agent writes code (Python, JS, shell) and you have to <strong>run it without trusting it</strong>.</p>
+</div>
+<h2 id="overall-tldr">Overall (TL;DR)</h2>
+<ol>
+<li><strong>Problem</strong>: an LLM writes code such as <code>pandas</code> analysis, chart generation or math. Running it in <em>your</em> app container is dangerous, because the code could read your secrets, env vars and files, or call the internet.</li>
+<li><strong>Solution</strong>: send the code to a <strong>dynamic session</strong>. It is a <strong>Hyper-V isolated sandbox</strong> taken from a <strong>pre-warmed session pool</strong>. It starts in milliseconds, runs the code, returns the result, and is <strong>destroyed</strong> after a cooldown.</li>
+<li>Think of it as "<strong>code interpreter as a service</strong>". It is the same idea as ChatGPT's code interpreter, hosted in your subscription.</li>
+<li>Key words to recognise in a question: <em>untrusted code</em>, <em>LLM-generated code</em>, <em>sandbox</em>, <em>strong isolation</em>, <em>per-user isolation</em>, <em>sub-second start</em>. The answer is <strong>ACA dynamic sessions</strong> (not ACI, not a plain container app, not Functions).</li>
+</ol>
+<pre class="mermaid"><code>flowchart LR
+    U[User] --&gt; A[Your AI app / agent&lt;br/&gt;Container App]
+    A --&gt;|1. prompt| L[LLM&lt;br/&gt;Azure OpenAI / Foundry]
+    L --&gt;|2. generated code| A
+    A --&gt;|3. POST code + identifier&lt;br/&gt;Bearer token aud=dynamicsessions.io| P[Session pool&lt;br/&gt;management endpoint]
+    P --&gt; S1[Session user-1&lt;br/&gt;Hyper-V sandbox]
+    P --&gt; S2[Session user-2&lt;br/&gt;Hyper-V sandbox]
+    P -.-&gt; R[Ready / pre-warmed&lt;br/&gt;sessions]
+    S1 --&gt;|4. stdout / result / files| A</code></pre>
+<h2 id="key-concepts">Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Session pool</strong></td>
+<td>Azure resource (<code>Microsoft.App/sessionPools</code>). It keeps a set of <strong>pre-warmed, unallocated</strong> sessions ready.</td>
+</tr>
+<tr>
+<td><strong>Session</strong></td>
+<td>One ephemeral, isolated sandbox. It is allocated when a request arrives with a new <strong>identifier</strong>.</td>
+</tr>
+<tr>
+<td><strong>Identifier</strong></td>
+<td>A string <strong>you</strong> choose, unique within the pool (user ID, conversation ID, tenant ID). The same identifier returns the same session, so state is kept between calls. A new identifier gets a new session.</td>
+</tr>
+<tr>
+<td><strong>Pool management endpoint</strong></td>
+<td>The single URL your app calls. The path after it is routed to the session.</td>
+</tr>
+<tr>
+<td><strong>Cooldown period</strong></td>
+<td>Idle time before the session is destroyed. Every request <strong>resets</strong> the timer.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Identifier is sensitive</p>
+<p>Anyone who knows an identifier can reach that session and its files. <strong>Your app</strong> must make sure user A can never send user B's identifier. Never take the identifier straight from user input. Map it on the server side (for example, a hash of the authenticated user ID).</p>
+</div>
+<h2 id="session-pool-types">Session pool types</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Code interpreter</strong></th>
+<th><strong>Custom container</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image</td>
+<td>Built in by Microsoft, nothing to build</td>
+<td><strong>Your own</strong> image (ACR or another registry)</td>
+</tr>
+<tr>
+<td><code>--container-type</code></td>
+<td><code>PythonLTS</code>, <code>NodeLTS</code>, <code>Shell</code></td>
+<td><code>CustomContainer</code></td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Not needed</td>
+<td>Needs a <strong>workload profiles</strong> ACA environment (<code>--environment</code>)</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Fixed REST API (execute code, files)</td>
+<td><strong>Your own</strong> HTTP API on <code>--target-port</code></td>
+</tr>
+<tr>
+<td>Ready sessions</td>
+<td>Managed by platform</td>
+<td>You set <code>--ready-sessions</code></td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td><code>Timed</code></td>
+<td><code>Timed</code> or <code>OnContainerExit</code></td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>No Log Analytics session logs (metrics come back in response headers)</td>
+<td><code>AppEnvSessionConsoleLogs</code>, <code>AppEnvSessionLifecycleLogs</code>, <code>AppEnvSessionPoolEvents</code></td>
+</tr>
+<tr>
+<td>Billing</td>
+<td>Per session duration</td>
+<td>Per resources the pool consumes</td>
+</tr>
+<tr>
+<td>Use when</td>
+<td>LLM-generated Python/JS, data analysis, charts</td>
+<td>You need extra libraries, another language or runtime, or a custom tool server</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Python code interpreter sessions come with common packages preinstalled: <strong>NumPy, pandas, scikit-learn</strong>, matplotlib and others.</li>
+<li>Custom containers can use <strong>health probes</strong> (<code>Liveness</code>, <code>Startup</code>). Unhealthy ready instances are replaced.</li>
+<li>Custom container image is <strong>cached</strong> at pool create or update. To change it, push a <strong>new unique tag</strong> and update the pool. Don't reuse <code>latest</code>.</li>
+</ol>
+<h2 id="security-and-isolation">Security and isolation</h2>
+<ol>
+<li>Every session runs inside its own <strong>Hyper-V boundary</strong>. Sessions are isolated from each other and from the host. This is stronger than normal container isolation, which uses a shared kernel.</li>
+<li><strong>Network egress</strong>: <code>--network-status</code><ul>
+<li><code>EgressDisabled</code> (<strong>default</strong>): the code cannot reach the internet. This is safest, so use it for LLM code.</li>
+<li><code>EgressEnabled</code>: the code can call out (for example <code>pip install</code> or calling APIs). Enable it only if needed.</li>
+</ul>
+</li>
+<li>Design rule from the docs: <em>"Assume the code is malicious and has full access to the container, including its environment variables, secrets and files."</em> Don't put secrets in session env vars that the generated code shouldn't see.</li>
+<li>Sessions are <strong>ephemeral</strong>. Files and variables disappear when the session is destroyed. Copy out anything you need to keep.</li>
+</ol>
+<h2 id="lifecycle">Lifecycle</h2>
+<ol>
+<li><strong>Timed</strong> (default, all pool types): the session is destroyed after <code>cooldownPeriodInSeconds</code> of no activity.<ul>
+<li><code>--cooldown-period</code> range is <strong>300–3600 s</strong>. Each API call resets the timer.</li>
+</ul>
+</li>
+<li><strong>OnContainerExit</strong> (custom containers): the session lives until the container process exits, or until <code>maxAlivePeriodInSeconds</code> is reached.</li>
+<li><strong>Max sessions</strong>: <code>--max-sessions</code> caps concurrent sessions. Code interpreter max is <strong>600</strong>.</li>
+<li><strong>Ready sessions</strong>: <code>--ready-sessions</code> (custom only) is how many pre-warmed sessions to keep. Raise it if sessions are allocated faster than the pool refills (cold start).</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nt">"dynamicPoolConfiguration"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"lifecycleConfiguration"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"lifecycleType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Timed"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"cooldownPeriodInSeconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="authentication">Authentication</h2>
+<ol>
+<li>Calls to the pool management endpoint need a <strong>Microsoft Entra ID bearer token</strong>:<ul>
+<li>Token <strong>audience</strong> is <code>https://dynamicsessions.io</code></li>
+<li>The caller (ideally your app's <strong>managed identity</strong>) needs the role <strong>Azure ContainerApps Session Executor</strong> on the session pool.</li>
+</ul>
+</li>
+<li>No keys or connection strings. It is Entra only.</li>
+<li>Framework integrations (LangChain, LlamaIndex, Semantic Kernel) get the token for you through <code>DefaultAzureCredential</code>.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="c1"># give the app's managed identity rights to run sessions</span>
+az<span class="w"> </span>role<span class="w"> </span>assignment<span class="w"> </span>create<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--role<span class="w"> </span><span class="s2">"Azure ContainerApps Session Executor"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--assignee<span class="w"> </span>&lt;APP_PRINCIPAL_ID&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--scope<span class="w"> </span>&lt;SESSION_POOL_RESOURCE_ID&gt;
+
+<span class="c1"># get a token manually (testing)</span>
+az<span class="w"> </span>account<span class="w"> </span>get-access-token<span class="w"> </span>--resource<span class="w"> </span>https://dynamicsessions.io<span class="w"> </span>--query<span class="w"> </span>accessToken<span class="w"> </span>-o<span class="w"> </span>tsv
+</code></pre></div>
+<h2 id="create-a-session-pool-cli">Create a session pool (CLI)</h2>
+<p><div class="highlight"><pre><span></span><code>az<span class="w"> </span>extension<span class="w"> </span>add<span class="w"> </span>--name<span class="w"> </span>containerapp<span class="w"> </span>--upgrade<span class="w"> </span>--allow-preview<span class="w"> </span><span class="nb">true</span><span class="w"> </span>-y
+
+<span class="c1"># 1) Code interpreter (Python) pool</span>
+az<span class="w"> </span>containerapp<span class="w"> </span>sessionpool<span class="w"> </span>create<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--name<span class="w"> </span>my-session-pool<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--resource-group<span class="w"> </span>rg-ai<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--location<span class="w"> </span>westus2<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--container-type<span class="w"> </span>PythonLTS<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--max-sessions<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--cooldown-period<span class="w"> </span><span class="m">300</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--network-status<span class="w"> </span>EgressDisabled
+
+<span class="c1"># 2) Custom container pool (needs a workload-profiles environment)</span>
+az<span class="w"> </span>containerapp<span class="w"> </span>sessionpool<span class="w"> </span>create<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--name<span class="w"> </span>my-custom-pool<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--resource-group<span class="w"> </span>rg-ai<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--environment<span class="w"> </span>my-aca-env<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--container-type<span class="w"> </span>CustomContainer<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--image<span class="w"> </span>myregistry.azurecr.io/my-sandbox:1.0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--registry-server<span class="w"> </span>myregistry.azurecr.io<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--cpu<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--memory<span class="w"> </span><span class="m">0</span>.5Gi<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--target-port<span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--cooldown-period<span class="w"> </span><span class="m">300</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--network-status<span class="w"> </span>EgressDisabled<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--max-sessions<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ready-sessions<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--env-vars<span class="w"> </span><span class="s2">"key1=value1"</span>
+
+<span class="c1"># get the endpoint your app calls</span>
+az<span class="w"> </span>containerapp<span class="w"> </span>sessionpool<span class="w"> </span>show<span class="w"> </span>-n<span class="w"> </span>my-session-pool<span class="w"> </span>-g<span class="w"> </span>rg-ai<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--query<span class="w"> </span><span class="s2">"properties.poolManagementEndpoint"</span><span class="w"> </span>-o<span class="w"> </span>tsv
+</code></pre></div>
+Other subcommands: <code>az containerapp sessionpool list | update | delete</code>.</p>
+<h2 id="calling-the-session-rest-code-interpreter">Calling the session (REST, code interpreter)</h2>
+<p>Endpoint formats:</p>
+<ul>
+<li>Code interpreter: <code>https://&lt;region&gt;.dynamicsessions.io/subscriptions/&lt;sub&gt;/resourceGroups/&lt;rg&gt;/sessionPools/&lt;pool&gt;</code></li>
+<li>Custom container: <code>https://&lt;pool&gt;.&lt;env-id&gt;.&lt;region&gt;.azurecontainerapps.io</code></li>
+</ul>
+<p>Every call needs <code>Authorization: Bearer &lt;token&gt;</code>, <code>api-version=...</code> and <code>identifier=&lt;session-id&gt;</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="err">POST {endpoint}/executions?api-version=2025-10-02-preview&amp;identifier=user-123</span>
+<span class="err">Authorization: Bearer &lt;token&gt;</span>
+<span class="err">Content-Type: application/json</span>
+
+<span class="err">{</span>
+<span class="err">  "properties": {</span>
+<span class="err">    "codeInputType": "inline",</span>
+<span class="err">    "executionType": "synchronous",</span>
+<span class="err">    "code": "import pandas as pd\nprint(pd.__version__)"</span>
+<span class="err">  }</span>
+<span class="err">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Execute code</td>
+<td><code>POST /executions</code> (older API: <code>POST /code/execute</code>)</td>
+</tr>
+<tr>
+<td>Upload file</td>
+<td><code>POST /files</code> (multipart, field <code>file</code>). Saved to <strong><code>/mnt/data</code></strong></td>
+</tr>
+<tr>
+<td>List files</td>
+<td><code>GET /files</code></td>
+</tr>
+<tr>
+<td>Download file</td>
+<td><code>GET /files/{name}/content</code></td>
+</tr>
+<tr>
+<td>Get session</td>
+<td><code>GET /session?identifier=...</code></td>
+</tr>
+<tr>
+<td>Delete session</td>
+<td><code>DELETE /session?identifier=...</code> (custom: <code>POST /.management/stopSession</code>)</td>
+</tr>
+<tr>
+<td>List sessions</td>
+<td><code>GET /listSessions</code> (custom: <code>POST /.management/listSessions</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">API versions move</p>
+<p>The docs show both <code>2024-02-02-preview</code> (<code>code/execute</code>, <code>files/upload</code>) and <code>2025-10-02-preview</code> (<code>executions</code>, <code>files</code>). For the exam, remember the <strong>concepts</strong>: POST code plus an identifier, files live in <code>/mnt/data</code>, and the token audience is <code>dynamicsessions.io</code>. The exact path is less important.</p>
+</div>
+<p>Custom containers: everything after the endpoint is forwarded to <strong>your</strong> container's HTTP server (for example <code>POST {endpoint}/run?identifier=abc</code>).</p>
+<h2 id="limits">Limits</h2>
+<ol>
+<li>Max <strong>220 seconds</strong> per code execution.</li>
+<li>File upload max <strong>128 MB</strong> (HTTP 413 above that).</li>
+<li>Max <strong>600</strong> concurrent sessions for a code interpreter pool.</li>
+<li>Cooldown <strong>300–3600 s</strong>.</li>
+</ol>
+<h2 id="framework-integration">Framework integration</h2>
+<table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Package / tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LangChain</td>
+<td><code>langchain-azure-dynamic-sessions</code> → <code>SessionsPythonREPLTool(pool_management_endpoint=...)</code></td>
+</tr>
+<tr>
+<td>LlamaIndex</td>
+<td><code>llama-index-tools-azure-code-interpreter</code> → <code>AzureCodeInterpreterToolSpec</code></td>
+</tr>
+<tr>
+<td>Semantic Kernel</td>
+<td><code>semantic-kernel</code> → <code>SessionsPythonTool</code> plugin</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_azure_dynamic_sessions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionsPythonREPLTool</span>
+
+<span class="n">tool</span> <span class="o">=</span> <span class="n">SessionsPythonREPLTool</span><span class="p">(</span><span class="n">pool_management_endpoint</span><span class="o">=</span><span class="n">POOL_ENDPOINT</span><span class="p">)</span>
+<span class="c1"># give `tool` to the agent; the LLM decides to call it and the code runs in the sandbox</span>
+<span class="n">tool</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="s2">"1 + 1"</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="typical-exam-traps">Typical exam traps</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run LLM-generated Python safely, per user, starts fast</td>
+<td>Dynamic sessions, <strong>code interpreter</strong> pool (<code>PythonLTS</code>)</td>
+</tr>
+<tr>
+<td>Need a library or runtime the built-in pool lacks</td>
+<td><strong>Custom container</strong> session pool</td>
+</tr>
+<tr>
+<td>Generated code must <strong>not</strong> reach the internet</td>
+<td><code>--network-status EgressDisabled</code> (the default)</td>
+</tr>
+<tr>
+<td>App gets 401/403 calling the pool</td>
+<td>Missing <strong>Azure ContainerApps Session Executor</strong> role, or token not for <code>https://dynamicsessions.io</code></td>
+</tr>
+<tr>
+<td>Keep variables/files between a user's prompts</td>
+<td>Reuse the <strong>same identifier</strong> within the cooldown period</td>
+</tr>
+<tr>
+<td>Users must not see each other's files</td>
+<td>A different identifier per user, generated on the <strong>server side</strong></td>
+</tr>
+<tr>
+<td>Sessions slow to start under burst load</td>
+<td>Increase <code>--ready-sessions</code> (custom)</td>
+</tr>
+<tr>
+<td>Long-running job &gt; 220 s</td>
+<td>Not a code interpreter fit. Use a custom container with <code>OnContainerExit</code>, or a Container Apps <strong>Job</strong></td>
+</tr>
+<tr>
+<td>Where are uploaded files?</td>
+<td><code>/mnt/data</code></td>
+</tr>
+<tr>
+<td>"Use ACI to sandbox each request"</td>
+<td>Distractor: ACI is slow to start (seconds to minutes), has no pre-warmed pool and no per-session routing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<ol>
+<li><a href="https://learn.microsoft.com/en-us/azure/container-apps/sessions">Dynamic sessions overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/container-apps/sessions-code-interpreter">Code interpreter sessions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/container-apps/sessions-custom-container">Custom container sessions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/container-apps/session-pool">Session pools</a></li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

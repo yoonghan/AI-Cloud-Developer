@@ -1,0 +1,2499 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Han">
+      
+      
+        <link rel="canonical" href="https://yoonghan.github.io/AI-Cloud-Developer/Exam_Preparation/Questions-Configuration/">
+      
+      
+        <link rel="prev" href="../Questions-Storage/">
+      
+      
+        <link rel="next" href="../Notes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Practice Questions: Configuration (App Configuration, Key Vault) - AI Developer, covering both AI-200 and AI-103</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="azure" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#practice-questions-configuration-app-configuration-key-vault" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Developer, covering both AI-200 and AI-103" class="md-header__button md-logo" aria-label="AI Developer, covering both AI-200 and AI-103" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Developer, covering both AI-200 and AI-103
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Practice Questions: Configuration (App Configuration, Key Vault)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="azure" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="azure" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Basic/" class="md-tabs__link">
+          
+  
+  
+  Topics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Storage/CosmosDb/" class="md-tabs__link">
+          
+  
+  
+  Storage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Configuration/AppConfiguration/" class="md-tabs__link">
+          
+  
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Monitoring/Telemetry/" class="md-tabs__link">
+          
+  
+  
+  Monitoring
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../MessagingSystem/EventGrid/" class="md-tabs__link">
+          
+  
+  
+  MessagingSystem
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../General/ArtificialIntelligence/" class="md-tabs__link">
+          
+  
+  
+  General
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../StudyPlan/" class="md-tabs__link">
+          
+  
+  
+  Exam
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI Developer, covering both AI-200 and AI-103" class="md-nav__button md-logo" aria-label="AI Developer, covering both AI-200 and AI-103" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI Developer, covering both AI-200 and AI-103
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureContainerRegistry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Registry (ACR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureAppServices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure App services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureContainerInstance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Instance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureContainerApps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Apps (ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureContainerAppsDynamicSessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Apps Dynamic Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureKubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Kubernetes Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureFoundry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Foundry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureFunctions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Storage/CosmosDb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosmos DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Storage/Postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Storage/Redis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Configuration/AppConfiguration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Application Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Configuration/KeyVault/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Vault
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitoring
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Monitoring/Telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open telemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Monitoring/Monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MessagingSystem
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MessagingSystem
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MessagingSystem/EventGrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MessagingSystem/EventHub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MessagingSystem/ServiceBus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Bus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    General
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../General/ArtificialIntelligence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artificial Intelligence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../General/AzureCognitive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Cognative
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../General/DevOps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exam
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exam
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../StudyPlan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-200 15-Day Study Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Questions-Topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Topics (Containers, App Service, Functions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Questions-Storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Storage (Cosmos DB, PostgreSQL, Redis)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Configuration (App Configuration, Key Vault)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Configuration (App Configuration, Key Vault)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#azure-app-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure App Configuration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure App Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q1-one-key-many-environments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q1. One key, many environments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q2-which-value-wins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q2. Which value wins?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q3-refresh-all-settings-consistently" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q3. Refresh all settings consistently
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q4-key-vault-reference-fails-to-load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q4. Key Vault reference fails to load
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q5-gradual-sticky-rollout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q5. Gradual, sticky rollout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q6-feature-flag-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q6. Feature flag key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q7-deploy-exactly-the-tested-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q7. Deploy exactly the tested configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q8-tier-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q8. Tier choice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q9-429-too-many-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q9. 429 Too Many Requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-key-vault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Key Vault
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Key Vault">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q10-contributor-cant-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10. Contributor can't read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q11-cicd-pipeline-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11. CI/CD pipeline role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12-name-already-in-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12. Name already in use
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q13-rotate-a-database-password-automatically" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q13. Rotate a database password automatically
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q14-customer-managed-key-prerequisites-choose-three" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q14. Customer-managed key prerequisites (choose THREE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q15-throttling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q15. Throttling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q16-private-endpoint-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q16. Private endpoint DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q17-inventory-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q17. Inventory tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q18-certificate-private-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q18. Certificate private key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q19-pin-vs-follow-the-latest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q19. Pin vs follow the latest
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exam Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Labs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#azure-app-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure App Configuration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure App Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q1-one-key-many-environments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q1. One key, many environments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q2-which-value-wins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q2. Which value wins?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q3-refresh-all-settings-consistently" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q3. Refresh all settings consistently
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q4-key-vault-reference-fails-to-load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q4. Key Vault reference fails to load
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q5-gradual-sticky-rollout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q5. Gradual, sticky rollout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q6-feature-flag-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q6. Feature flag key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q7-deploy-exactly-the-tested-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q7. Deploy exactly the tested configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q8-tier-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q8. Tier choice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q9-429-too-many-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q9. 429 Too Many Requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-key-vault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Key Vault
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Key Vault">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q10-contributor-cant-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10. Contributor can't read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q11-cicd-pipeline-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11. CI/CD pipeline role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12-name-already-in-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12. Name already in use
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q13-rotate-a-database-password-automatically" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q13. Rotate a database password automatically
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q14-customer-managed-key-prerequisites-choose-three" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q14. Customer-managed key prerequisites (choose THREE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q15-throttling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q15. Throttling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q16-private-endpoint-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q16. Private endpoint DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q17-inventory-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q17. Inventory tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q18-certificate-private-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q18. Certificate private key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q19-pin-vs-follow-the-latest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q19. Pin vs follow the latest
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="practice-questions-configuration-app-configuration-key-vault">Practice Questions: Configuration (App Configuration, Key Vault)</h1>
+<p>Part of the <strong>Secure, monitor, and troubleshoot</strong> domain (20–25%). Key Vault RBAC and rotation, and App Configuration labels, refresh and feature flags, are high-probability topics.</p>
+<hr />
+<h2 id="azure-app-configuration">Azure App Configuration</h2>
+<h3 id="q1-one-key-many-environments">Q1. One key, many environments</h3>
+<p>The same setting <code>Rag:ModelDeployment</code> needs different values in Dev, Test and Prod, from <strong>one</strong> App Configuration store. What do you use?</p>
+<ul>
+<li>A. Three stores</li>
+<li>B. <strong>Labels</strong> (<code>Dev</code>, <code>Test</code>, <code>Prod</code>) on the same key</li>
+<li>C. Tags</li>
+<li>D. Snapshots</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> The key + label pair is unique. The app selects the label for its environment. Tags are only metadata for filtering and don't create separate values.</p>
+</details>
+<h3 id="q2-which-value-wins">Q2. Which value wins?</h3>
+<p><div class="highlight"><pre><span></span><code><span class="n">selects</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">SettingSelector</span><span class="p">(</span><span class="n">key_filter</span><span class="o">=</span><span class="s2">"Rag:*"</span><span class="p">,</span> <span class="n">label_filter</span><span class="o">=</span><span class="s2">"Prod"</span><span class="p">),</span>
+    <span class="n">SettingSelector</span><span class="p">(</span><span class="n">key_filter</span><span class="o">=</span><span class="s2">"Rag:*"</span><span class="p">,</span> <span class="n">label_filter</span><span class="o">=</span><span class="s2">"</span><span class="se">\0</span><span class="s2">"</span><span class="p">),</span>
+<span class="p">]</span>
+</code></pre></div>
+<code>Rag:TopK</code> = <code>5</code> (no label) and <code>8</code> (label <code>Prod</code>). What does the app read?</p>
+<ul>
+<li>A. 8  B. <strong>5</strong>  C. Error  D. Both, as a list</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> <strong>The last selector wins.</strong> The null-label selector is last, so the defaults override Prod. Put the generic selector first and the environment selector last.</p>
+</details>
+<h3 id="q3-refresh-all-settings-consistently">Q3. Refresh all settings consistently</h3>
+<p>Operators change 6 related settings. The app must reload them <strong>together</strong>, and only once per change, while keeping request counts low. What should you implement?</p>
+<ul>
+<li>A. Watch all 6 keys with <code>refresh_on</code></li>
+<li>B. A <strong>sentinel key</strong> in <code>refresh_on</code>, updated <strong>after</strong> the other changes</li>
+<li>C. Restart the app on each change</li>
+<li>D. Set <code>refresh_interval=1</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> The app watches one key and reloads everything when it changes. A short interval (D) burns quota and can trigger <strong>429</strong> throttling.</p>
+</details>
+<h3 id="q4-key-vault-reference-fails-to-load">Q4. Key Vault reference fails to load</h3>
+<p>App Configuration contains a Key Vault reference. The app's managed identity has <strong>App Configuration Data Reader</strong>, but loading fails when it tries to resolve the secret. What's missing?</p>
+<ul>
+<li>A. Give the <strong>App Configuration store's</strong> identity access to Key Vault</li>
+<li>B. Give the <strong>app's identity</strong> <strong>Key Vault Secrets User</strong> on the vault (and pass a Key Vault credential to the provider)</li>
+<li>C. Give the app Key Vault Reader</li>
+<li>D. Move the secret into App Configuration as plain text</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> The <strong>client app</strong> resolves Key Vault references; App Configuration never reads the vault. Key Vault Reader shows metadata only, not values.</p>
+</details>
+<h3 id="q5-gradual-sticky-rollout">Q5. Gradual, sticky rollout</h3>
+<p>A new embedding model must be enabled for the <code>BetaTesters</code> group plus <strong>20% of other users</strong>, and each user must get a <strong>consistent</strong> experience. Which feature filter?</p>
+<ul>
+<li>A. <code>Microsoft.Percentage</code></li>
+<li>B. <strong><code>Microsoft.Targeting</code></strong></li>
+<li>C. <code>Microsoft.TimeWindow</code></li>
+<li>D. A label named <code>Beta</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Targeting supports users, groups and a default rollout percentage, and it's <strong>sticky per user</strong> (you supply a targeting context). Percentage is random on each evaluation.</p>
+</details>
+<h3 id="q6-feature-flag-key">Q6. Feature flag key</h3>
+<p>You query the store directly with the REST API to read the feature flag <code>UseHybridSearch</code>. Which key do you request?</p>
+<ul>
+<li>A. <code>UseHybridSearch</code></li>
+<li>B. <code>featureflag/UseHybridSearch</code></li>
+<li>C. <strong><code>.appconfig.featureflag/UseHybridSearch</code></strong></li>
+<li>D. <code>appconfig:featureflag:UseHybridSearch</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>C.</strong> Feature flags are key-values with the <code>.appconfig.featureflag/</code> prefix (leading dot) and the content type <code>application/vnd.microsoft.appconfig.ff+json</code>.</p>
+</details>
+<h3 id="q7-deploy-exactly-the-tested-configuration">Q7. Deploy exactly the tested configuration</h3>
+<p>Release 1.4 was tested with a specific set of configuration values. Production must use <strong>exactly</strong> those values even if someone edits the keys later. What should you use?</p>
+<ul>
+<li>A. Revision history</li>
+<li>B. A <strong>snapshot</strong>, referenced by name in the provider's selector</li>
+<li>C. Locking every key</li>
+<li>D. Export to a JSON file in the repo</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Snapshots are immutable sets of key-values. Revision history lets you restore, but it doesn't pin what an app loads.</p>
+</details>
+<h3 id="q8-tier-choice">Q8. Tier choice</h3>
+<p>You need a <strong>99.99% SLA</strong> and a replica in a second region with the replica included in the price. Which tier?</p>
+<ul>
+<li>A. Free  B. Developer  C. Standard  D. <strong>Premium</strong></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>D.</strong> Premium includes one replica and the 99.99% SLA. Free and Developer have no geo-replication.</p>
+</details>
+<h3 id="q9-429-too-many-requests">Q9. 429 Too Many Requests</h3>
+<p>Under load, the app receives HTTP 429 from App Configuration. Which actions help? (choose TWO)</p>
+<ul>
+<li>A. Increase <code>refresh_interval</code> and watch a sentinel key instead of many keys</li>
+<li>B. Move to a tier with a higher request quota</li>
+<li>C. Create a new client on every request</li>
+<li>D. Lower the refresh interval to 1 second</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>A, B.</strong> C and D make it worse.</p>
+</details>
+<hr />
+<h2 id="azure-key-vault">Azure Key Vault</h2>
+<h3 id="q10-contributor-cant-read">Q10. Contributor can't read</h3>
+<p>A developer has <strong>Contributor</strong> on the vault (RBAC permission model) but gets <em>Forbidden</em> when reading a secret value. What's the least-privileged role to add?</p>
+<ul>
+<li>A. Owner</li>
+<li>B. Key Vault Administrator</li>
+<li>C. <strong>Key Vault Secrets User</strong></li>
+<li>D. Key Vault Reader</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>C.</strong> Contributor is <strong>control plane</strong>. Reading secret values needs a <strong>data-plane</strong> role. Reader shows metadata only, and Administrator is far more than needed.</p>
+</details>
+<h3 id="q11-cicd-pipeline-role">Q11. CI/CD pipeline role</h3>
+<p>A pipeline must <strong>create, update and delete secrets</strong> but never touch keys or certificates. Least privilege?</p>
+<ul>
+<li>A. Key Vault Administrator</li>
+<li>B. <strong>Key Vault Secrets Officer</strong></li>
+<li>C. Key Vault Secrets User</li>
+<li>D. Key Vault Contributor</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Secrets Officer manages secrets only. Secrets User is read-only.</p>
+</details>
+<h3 id="q12-name-already-in-use">Q12. Name already in use</h3>
+<p>A deployment script deletes and recreates the secret <code>db-password</code>. Recreating it fails with a conflict. Why, and what can you do? (choose TWO)</p>
+<ul>
+<li>A. Soft delete keeps the deleted secret: <strong>recover</strong> it, or</li>
+<li>B. <strong>Purge</strong> the deleted secret (if purge protection isn't enabled), then recreate it</li>
+<li>C. Disable soft delete on the vault</li>
+<li>D. Wait 24 hours</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>A, B.</strong> Soft delete can't be disabled. With purge protection enabled you can't purge either: recover it, or use a new name.</p>
+</details>
+<h3 id="q13-rotate-a-database-password-automatically">Q13. Rotate a database password automatically</h3>
+<p>A PostgreSQL password stored in Key Vault must be rotated automatically before it expires. What's the recommended design?</p>
+<ul>
+<li>A. A Key Vault rotation policy on the secret</li>
+<li>B. Set <code>expires_on</code>, subscribe to the <strong><code>SecretNearExpiry</code></strong> Event Grid event, and have an <strong>Azure Function</strong> reset the password in PostgreSQL and write a new secret version</li>
+<li>C. A Logic App that runs daily and deletes the secret</li>
+<li>D. Store the password in App Configuration instead</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Built-in rotation policies exist for <strong>keys</strong> (and auto-renewal for certificates). For <strong>secrets</strong>, Key Vault can't change the password at the source, so you use Event Grid + a Function. For services with two keys, use the <strong>dual-credential</strong> pattern.</p>
+</details>
+<h3 id="q14-customer-managed-key-prerequisites-choose-three">Q14. Customer-managed key prerequisites (choose THREE)</h3>
+<p>You'll encrypt a storage account with a customer-managed key from Key Vault. What's required?</p>
+<ul>
+<li>A. <strong>Soft delete and purge protection</strong> enabled on the vault</li>
+<li>B. An <strong>RSA</strong> key of 2048, 3072 or 4096 bits</li>
+<li>C. The storage account's identity has <strong>Key Vault Crypto Service Encryption User</strong></li>
+<li>D. An EC P-521 key</li>
+<li>E. An RSA 1024-bit key</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>A, B, C.</strong> EC keys are generally not supported for CMK wrapping, and 1024-bit keys are never allowed.</p>
+</details>
+<h3 id="q15-throttling">Q15. Throttling</h3>
+<p>Every API request reads 3 secrets from Key Vault. At peak, Key Vault returns <strong>429</strong>. Best fix?</p>
+<ul>
+<li>A. Request a higher limit from support</li>
+<li>B. <strong>Cache</strong> the secrets in the app (or use App Configuration Key Vault references with a refresh interval)</li>
+<li>C. Create one vault per instance</li>
+<li>D. Use the Premium tier</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Key Vault limits are per vault, per region, per 10 seconds. Premium doesn't raise the limits for secrets.</p>
+</details>
+<h3 id="q16-private-endpoint-dns">Q16. Private endpoint DNS</h3>
+<p>Key Vault has public access <strong>disabled</strong> and a private endpoint. A container app in the peered VNet still resolves <code>kv1.vault.azure.net</code> to a public IP and fails. What's missing?</p>
+<ul>
+<li>A. A service endpoint for Microsoft.Storage</li>
+<li>B. A <strong>private DNS zone <code>privatelink.vaultcore.azure.net</code></strong> linked to the app's VNet</li>
+<li>C. Key Vault Administrator for the app</li>
+<li>D. HTTPS Only</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Private endpoints need private DNS resolution. RBAC (a data-plane role) is still required too, but that's not the network cause.</p>
+</details>
+<h3 id="q17-inventory-tool">Q17. Inventory tool</h3>
+<p>A compliance tool must <strong>list secret names and expiry dates</strong> but must <strong>never</strong> read values. Which role?</p>
+<ul>
+<li>A. <strong>Key Vault Reader</strong></li>
+<li>B. Key Vault Secrets User</li>
+<li>C. Reader</li>
+<li>D. Key Vault Secrets Officer</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>A.</strong> Key Vault Reader is data-plane read access to <strong>metadata</strong> only.</p>
+</details>
+<h3 id="q18-certificate-private-key">Q18. Certificate private key</h3>
+<p>An app needs the PFX (including the private key) of a certificate stored in Key Vault. How does it get it?</p>
+<ul>
+<li>A. <code>CertificateClient.get_certificate()</code> returns the private key</li>
+<li>B. Read the <strong>secret</strong> with the same name as the certificate (role: Key Vault Secrets User)</li>
+<li>C. Export the key with <code>KeyClient</code></li>
+<li>D. It's impossible</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> A certificate creates a cert, a key and a <strong>secret</strong> object. The secret holds the full PFX/PEM. <code>get_certificate</code> returns only the public part.</p>
+</details>
+<h3 id="q19-pin-vs-follow-the-latest">Q19. Pin vs follow the latest</h3>
+<p>Should the App Service reference <code>@Microsoft.KeyVault(SecretUri=https://kv1.vault.azure.net/secrets/api-key/3f2a...)</code> pick up a rotated secret?</p>
+<ul>
+<li>A. Yes, within 24 hours</li>
+<li>B. <strong>No</strong>: the URI includes a <strong>version</strong>, so it stays pinned to that version</li>
+<li>C. Yes, immediately</li>
+<li>D. Only after a swap</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Use a <strong>versionless</strong> URI to follow rotation automatically.</p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

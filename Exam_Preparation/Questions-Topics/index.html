@@ -1,0 +1,2919 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Han">
+      
+      
+        <link rel="canonical" href="https://yoonghan.github.io/AI-Cloud-Developer/Exam_Preparation/Questions-Topics/">
+      
+      
+        <link rel="prev" href="../StudyPlan/">
+      
+      
+        <link rel="next" href="../Questions-Storage/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Practice Questions: Topics (Containers, App Service, Functions) - AI Developer, covering both AI-200 and AI-103</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="azure" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#practice-questions-topics-containers-app-service-functions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Developer, covering both AI-200 and AI-103" class="md-header__button md-logo" aria-label="AI Developer, covering both AI-200 and AI-103" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Developer, covering both AI-200 and AI-103
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Practice Questions: Topics (Containers, App Service, Functions)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="azure" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="azure" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Basic/" class="md-tabs__link">
+          
+  
+  
+  Topics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Storage/CosmosDb/" class="md-tabs__link">
+          
+  
+  
+  Storage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Configuration/AppConfiguration/" class="md-tabs__link">
+          
+  
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Monitoring/Telemetry/" class="md-tabs__link">
+          
+  
+  
+  Monitoring
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../MessagingSystem/EventGrid/" class="md-tabs__link">
+          
+  
+  
+  MessagingSystem
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../General/ArtificialIntelligence/" class="md-tabs__link">
+          
+  
+  
+  General
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../StudyPlan/" class="md-tabs__link">
+          
+  
+  
+  Exam
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI Developer, covering both AI-200 and AI-103" class="md-nav__button md-logo" aria-label="AI Developer, covering both AI-200 and AI-103" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI Developer, covering both AI-200 and AI-103
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureContainerRegistry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Registry (ACR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureAppServices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure App services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureContainerInstance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Instance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureContainerApps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Apps (ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureContainerAppsDynamicSessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Apps Dynamic Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureKubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Kubernetes Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureFoundry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Foundry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureFunctions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Storage/CosmosDb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosmos DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Storage/Postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Storage/Redis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Configuration/AppConfiguration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Application Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Configuration/KeyVault/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Vault
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitoring
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Monitoring/Telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open telemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Monitoring/Monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MessagingSystem
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MessagingSystem
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MessagingSystem/EventGrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MessagingSystem/EventHub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MessagingSystem/ServiceBus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Bus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    General
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../General/ArtificialIntelligence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artificial Intelligence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../General/AzureCognitive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Cognative
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../General/DevOps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exam
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exam
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../StudyPlan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-200 15-Day Study Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Topics (Containers, App Service, Functions)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Topics (Containers, App Service, Functions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#azure-container-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Container Registry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Container Registry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q1-build-without-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q1. Build without Docker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q2-patch-base-images-automatically" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q2. Patch base images automatically
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q3-deploy-exactly-the-tested-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q3. Deploy exactly the tested image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q4-external-ci-with-repository-scoped-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q4. External CI with repository-scoped access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q5-multi-region-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q5. Multi-region clusters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#app-service-containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        App Service (containers)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="App Service (containers)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q6-container-wont-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q6. Container won't start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q7-pull-from-acr-without-credentials-choose-three" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q7. Pull from ACR without credentials (choose THREE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q8-rotated-secret-still-old" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q8. Rotated secret still old
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q9-swap-without-changing-databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q9. Swap without changing databases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q10-cheapest-tier-with-slots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10. Cheapest tier with slots
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-container-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Container Apps
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Container Apps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q11-private-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11. Private backend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12-secret-updated-app-unchanged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12. Secret updated, app unchanged
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q13-what-creates-a-new-revision-yesno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q13. What creates a new revision? (Yes/No)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q14-bluegreen-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q14. Blue/green order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q15-scale-on-a-service-bus-queue-to-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q15. Scale on a Service Bus queue, to zero
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q16-nightly-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q16. Nightly batch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q17-revision-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q17. Revision failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q18-user-assigned-identity-in-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q18. User-assigned identity in code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AKS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AKS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q19-crashed-container-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q19. Crashed container logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q20-pods-healthy-no-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q20. Pods healthy, no traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q21-passwordless-access-from-pods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q21. Passwordless access from pods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q22-imagepullbackoff-from-acr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q22. ImagePullBackOff from ACR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q23-bad-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q23. Bad release
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Functions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q24-long-http-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q24. Long HTTP processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q25-plan-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q25. Plan choice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q26-timer-expression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q26. Timer expression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q27-identity-based-trigger-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q27. Identity-based trigger connection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q28-poison-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q28. Poison messages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Questions-Storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Storage (Cosmos DB, PostgreSQL, Redis)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Questions-Configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Configuration (App Configuration, Key Vault)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exam Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Labs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#azure-container-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Container Registry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Container Registry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q1-build-without-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q1. Build without Docker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q2-patch-base-images-automatically" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q2. Patch base images automatically
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q3-deploy-exactly-the-tested-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q3. Deploy exactly the tested image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q4-external-ci-with-repository-scoped-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q4. External CI with repository-scoped access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q5-multi-region-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q5. Multi-region clusters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#app-service-containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        App Service (containers)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="App Service (containers)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q6-container-wont-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q6. Container won't start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q7-pull-from-acr-without-credentials-choose-three" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q7. Pull from ACR without credentials (choose THREE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q8-rotated-secret-still-old" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q8. Rotated secret still old
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q9-swap-without-changing-databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q9. Swap without changing databases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q10-cheapest-tier-with-slots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10. Cheapest tier with slots
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-container-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Container Apps
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Container Apps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q11-private-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11. Private backend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12-secret-updated-app-unchanged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12. Secret updated, app unchanged
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q13-what-creates-a-new-revision-yesno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q13. What creates a new revision? (Yes/No)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q14-bluegreen-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q14. Blue/green order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q15-scale-on-a-service-bus-queue-to-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q15. Scale on a Service Bus queue, to zero
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q16-nightly-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q16. Nightly batch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q17-revision-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q17. Revision failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q18-user-assigned-identity-in-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q18. User-assigned identity in code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AKS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AKS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q19-crashed-container-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q19. Crashed container logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q20-pods-healthy-no-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q20. Pods healthy, no traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q21-passwordless-access-from-pods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q21. Passwordless access from pods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q22-imagepullbackoff-from-acr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q22. ImagePullBackOff from ACR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q23-bad-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q23. Bad release
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Functions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q24-long-http-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q24. Long HTTP processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q25-plan-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q25. Plan choice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q26-timer-expression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q26. Timer expression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q27-identity-based-trigger-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q27. Identity-based trigger connection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q28-poison-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q28. Poison messages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="practice-questions-topics-containers-app-service-functions">Practice Questions: Topics (Containers, App Service, Functions)</h1>
+<p>Exam-style scenarios for <strong>ACR, App Service, Container Apps, AKS, Functions and identity</strong>. Answer each one before you open the answer. If you get it wrong, re-read the linked note.</p>
+<div class="admonition info">
+<p class="admonition-title">How to use</p>
+<ul>
+<li>Aim for <strong>80%+</strong> before the exam. Real questions have the same "pick the best option" style.</li>
+<li>Watch for <strong>trap words</strong>: <em>least privilege</em>, <em>minimize cost</em>, <em>without storing credentials</em>, <em>without code changes</em>.</li>
+</ul>
+</div>
+<hr />
+<h2 id="azure-container-registry">Azure Container Registry</h2>
+<h3 id="q1-build-without-docker">Q1. Build without Docker</h3>
+<p>Your CI agent can't run Docker. You need to build the <code>Dockerfile</code> in the current folder and push it to <code>contosoacr</code> as <code>rag-api:1.0.0</code>. What should you run?</p>
+<ul>
+<li>A. <code>docker build -t contosoacr.azurecr.io/rag-api:1.0.0 . &amp;&amp; docker push ...</code></li>
+<li>B. <code>az acr build --registry contosoacr --image rag-api:1.0.0 .</code></li>
+<li>C. <code>az acr import --name contosoacr --source rag-api:1.0.0</code></li>
+<li>D. <code>az acr task run --registry contosoacr --name rag-api</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> <code>az acr build</code> is an ACR <strong>quick task</strong>: it uploads the build context (<code>.</code>) and builds and pushes <strong>in Azure</strong>, so you need no local Docker. <code>import</code> copies existing images from another registry. <code>task run</code> runs a task that already exists. <a href="../../AzureContainerRegistry/">ACR notes</a></p>
+</details>
+<h3 id="q2-patch-base-images-automatically">Q2. Patch base images automatically</h3>
+<p>All your images use <code>FROM contosoacr.azurecr.io/base/python:3.12</code>. When the security team updates that base image, every app image must be rebuilt automatically. What should you configure?</p>
+<ul>
+<li>A. An ACR webhook that calls a Logic App</li>
+<li>B. An ACR task created with <code>az acr task create</code> that has a <strong>base image update trigger</strong></li>
+<li>C. Microsoft Defender for Containers</li>
+<li>D. A retention policy on untagged manifests</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> ACR Tasks track the base image in the <code>FROM</code> line and rebuild dependent images when it's updated. Defender <em>scans</em> images but doesn't rebuild them. A webhook works but needs custom code, so it isn't the native, low-effort answer.</p>
+</details>
+<h3 id="q3-deploy-exactly-the-tested-image">Q3. Deploy exactly the tested image</h3>
+<p>Testers approved <code>rag-api:stable</code>. Someone later pushed a different image with the same tag, and production picked it up. How do you guarantee production runs <strong>exactly</strong> the tested image?</p>
+<ul>
+<li>A. Use the <code>latest</code> tag</li>
+<li>B. Reference the image by <strong>digest</strong> (<code>rag-api@sha256:...</code>)</li>
+<li>C. Enable the admin user</li>
+<li>D. Enable geo-replication</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Tags are <strong>mutable</strong>; digests are <strong>immutable</strong>. You can also lock the tag (<code>az acr repository update --write-enabled false</code>), but only a digest <em>guarantees</em> the content. <code>latest</code> is just the default tag name, nothing special.</p>
+</details>
+<h3 id="q4-external-ci-with-repository-scoped-access">Q4. External CI with repository-scoped access</h3>
+<p>An external build system (no Microsoft Entra ID support) must <strong>push only</strong> to repositories under <code>partner/</code> in a Premium registry. What should you use?</p>
+<ul>
+<li>A. The admin user</li>
+<li>B. A <strong>token</strong> associated with a <strong>scope map</strong> that grants <code>content/write</code> on <code>partner/*</code></li>
+<li>C. Assign AcrPush to a service principal at the registry scope</li>
+<li>D. Anonymous pull</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Tokens with scope maps give <strong>repository-level</strong>, non-Entra credentials. The admin user and a registry-scoped AcrPush both grant access to <strong>every</strong> repository. (For Entra identities, ABAC repository conditions are the equivalent.)</p>
+</details>
+<h3 id="q5-multi-region-clusters">Q5. Multi-region clusters</h3>
+<p>AKS clusters in East US, West Europe and Southeast Asia pull from one registry. You need low-latency pulls and resilience to a regional outage, with <strong>one registry name</strong>. What do you need?</p>
+<ul>
+<li>A. Three Basic registries and a script that copies images</li>
+<li>B. A <strong>Premium</strong> registry with <strong>geo-replication</strong> to the three regions</li>
+<li>C. A Standard registry with zone redundancy</li>
+<li>D. <code>az acr import</code> on every push</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Geo-replication is <strong>Premium only</strong>. It keeps one login server name and serves pulls from the nearest replica.</p>
+</details>
+<hr />
+<h2 id="app-service-containers">App Service (containers)</h2>
+<h3 id="q6-container-wont-start">Q6. Container won't start</h3>
+<p>A custom container listens on port <strong>8000</strong>. The App Service log shows <em>"Container didn't respond to HTTP pings on port: 80"</em>. What should you do?</p>
+<ul>
+<li>A. Set <code>WEBSITES_ENABLE_APP_SERVICE_STORAGE=true</code></li>
+<li>B. Set app setting <code>WEBSITES_PORT=8000</code></li>
+<li>C. Enable Always On</li>
+<li>D. Scale up to Premium</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> App Service routes to port 80 by default. Set <code>WEBSITES_PORT</code> to the container's port.</p>
+</details>
+<h3 id="q7-pull-from-acr-without-credentials-choose-three">Q7. Pull from ACR without credentials (choose THREE)</h3>
+<p>An App Service for Containers must pull from ACR <strong>without storing any password</strong>. Which three actions are required?</p>
+<ul>
+<li>A. Enable a managed identity on the web app</li>
+<li>B. Enable the ACR admin user</li>
+<li>C. Assign the identity the <strong>AcrPull</strong> role on the registry</li>
+<li>D. Set <code>acrUseManagedIdentityCreds</code> to <code>true</code> on the web app</li>
+<li>E. Set <code>DOCKER_REGISTRY_SERVER_PASSWORD</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>A, C, D.</strong> Identity → role → tell App Service to use the identity for pulls. B and E use credentials.</p>
+</details>
+<h3 id="q8-rotated-secret-still-old">Q8. Rotated secret still old</h3>
+<p>An app setting is <code>@Microsoft.KeyVault(SecretUri=https://kv1.vault.azure.net/secrets/openai-key/)</code>. You rotated the secret 10 minutes ago, but the app still uses the old value. What's the fastest supported fix?</p>
+<ul>
+<li>A. Wait: the app never refreshes Key Vault references</li>
+<li>B. <strong>Restart the app</strong> (or change any app setting) to force a re-fetch</li>
+<li>C. Add the version ID to the URI</li>
+<li>D. Give the app Key Vault Administrator</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Versionless references are re-fetched <strong>within 24 hours</strong>. A restart or config change forces it now. Pinning a version (C) would <em>prevent</em> future rotation pick-up.</p>
+</details>
+<h3 id="q9-swap-without-changing-databases">Q9. Swap without changing databases</h3>
+<p>Production and staging slots each have their own <code>DB_CONNECTION</code>. After a swap, production must keep using the production database. What should you do?</p>
+<ul>
+<li>A. Use separate App Service plans</li>
+<li>B. Mark <code>DB_CONNECTION</code> as a <strong>deployment slot setting</strong> (sticky)</li>
+<li>C. Disable auto swap</li>
+<li>D. Store it in <code>web.config</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Sticky settings stay with the slot. Non-sticky settings travel with the code during a swap.</p>
+</details>
+<h3 id="q10-cheapest-tier-with-slots">Q10. Cheapest tier with slots</h3>
+<p>You need staging slots and autoscale rules at the lowest cost. Which tier?</p>
+<ul>
+<li>A. Free  B. Basic  C. <strong>Standard</strong>  D. Premium v3</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>C.</strong> Slots and rule-based autoscale start at <strong>Standard</strong> (5 slots). Basic has neither.</p>
+</details>
+<hr />
+<h2 id="azure-container-apps">Azure Container Apps</h2>
+<h3 id="q11-private-backend">Q11. Private backend</h3>
+<p>A <code>web</code> container app must be public. An <code>inference</code> container app must be reachable <strong>only</strong> by <code>web</code>, without going over the internet. What should you configure? (choose TWO)</p>
+<ul>
+<li>A. Deploy both apps in the <strong>same environment</strong></li>
+<li>B. <code>inference</code>: ingress <strong>internal</strong></li>
+<li>C. <code>inference</code>: ingress <strong>external</strong> with IP restrictions</li>
+<li>D. <code>web</code> calls <code>inference</code> by its public FQDN</li>
+<li>E. Disable ingress on <code>web</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>A, B.</strong> Internal ingress is reachable only inside the environment (or VNet). <code>web</code> calls <code>http://inference</code>. Remember: ingress controls <strong>inbound</strong> traffic only.</p>
+</details>
+<h3 id="q12-secret-updated-app-unchanged">Q12. Secret updated, app unchanged</h3>
+<p>You ran <code>az containerapp secret set</code> to update <code>openai-key</code>. The running app still uses the old value. Why, and what fixes it?</p>
+<ul>
+<li>A. Secrets are cached for 24 hours, so wait</li>
+<li>B. Updating a secret <strong>doesn't create a new revision</strong>: <strong>restart the revision</strong> (or deploy a new one)</li>
+<li>C. Secrets require multiple revision mode</li>
+<li>D. Delete and recreate the app</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Secrets belong to <code>configuration</code>, not <code>template</code>, so they don't trigger a new revision. Existing replicas keep the old value until restarted.</p>
+</details>
+<h3 id="q13-what-creates-a-new-revision-yesno">Q13. What creates a new revision? (Yes/No)</h3>
+<p>For each change, does it create a new revision?</p>
+<ol>
+<li>Change an environment variable value</li>
+<li>Change a secret value</li>
+<li>Change the scale rule's max replicas</li>
+<li>Change ingress from external to internal</li>
+<li>Change the container image tag</li>
+</ol>
+<details class="success">
+<summary>Answer</summary>
+<p>1 <strong>Yes</strong> · 2 <strong>No</strong> · 3 <strong>Yes</strong> · 4 <strong>No</strong> · 5 <strong>Yes</strong>. Template changes (image, env, scale, probes, volumes) create revisions. Configuration changes (secrets, ingress, registries, Dapr, revision mode) don't.</p>
+</details>
+<h3 id="q14-bluegreen-order">Q14. Blue/green order</h3>
+<p>Arrange the steps for a label-based blue/green release in Container Apps:</p>
+<ol>
+<li>Shift traffic: <code>az containerapp ingress traffic set --label-weight blue=0 green=100</code></li>
+<li>Set the app to <code>--revision-mode multiple</code></li>
+<li>Deploy the new image with <code>--revision-suffix green</code></li>
+<li>Add label <code>green</code> to the new revision and test via the label URL</li>
+<li>Label the current revision <code>blue</code></li>
+</ol>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>2 → 5 → 3 → 4 → 1.</strong> Labels give each revision a stable URL for testing before you move production traffic. Rollback = set the weights back.</p>
+</details>
+<h3 id="q15-scale-on-a-service-bus-queue-to-zero">Q15. Scale on a Service Bus queue, to zero</h3>
+<p>A worker app (no ingress) must process <code>ai-jobs</code> from Service Bus, scale from <strong>0 to 30</strong> replicas (about one replica per 5 messages), and use <strong>no connection strings</strong>. Which configuration?</p>
+<ul>
+<li>A. CPU scale rule at 70%, min replicas 0</li>
+<li>B. <code>azure-servicebus</code> custom rule, <code>messageCount=5</code>, <code>--scale-rule-identity system</code>, min 0, max 30, and the identity granted rights on the namespace</li>
+<li>C. HTTP scale rule with 5 concurrent requests</li>
+<li>D. <code>azure-servicebus</code> rule with <code>--scale-rule-auth connection=sb-conn-secret</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> A KEDA Service Bus scaler with a managed identity. A: CPU rules <strong>can't scale to zero</strong>. C: no ingress, and the jobs come from a queue, not HTTP. D works but uses a connection string, which breaks the requirement.</p>
+</details>
+<h3 id="q16-nightly-batch">Q16. Nightly batch</h3>
+<p>A re-embedding process must run <strong>every night at 02:00 UTC</strong>, run to completion, and retry once on failure. What should you create?</p>
+<ul>
+<li>A. A container app with a cron KEDA rule</li>
+<li>B. A Container Apps <strong>job</strong> with <code>--trigger-type Schedule --cron-expression "0 2 * * *" --replica-retry-limit 1</code></li>
+<li>C. A container app with min replicas 1</li>
+<li>D. A Container Apps job with <code>--trigger-type Event</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Jobs are for finite work. Trigger types are <strong>Manual / Schedule / Event</strong>.</p>
+</details>
+<h3 id="q17-revision-failed">Q17. Revision failed</h3>
+<p>A new revision shows <em>Provisioning failed</em>. Where do you look first to see the image pull error?</p>
+<ul>
+<li>A. <code>ContainerAppConsoleLogs_CL</code></li>
+<li>B. <code>ContainerAppSystemLogs_CL</code> (or <code>az containerapp logs show --type system</code>)</li>
+<li>C. Application Insights <code>requests</code></li>
+<li>D. Azure Activity Log only</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Platform events (image pull, probe failures, scaling) are <strong>system logs</strong>. Console logs only contain your app's stdout/stderr, and an app that never started has none.</p>
+</details>
+<h3 id="q18-user-assigned-identity-in-code">Q18. User-assigned identity in code</h3>
+<p>A container app has <strong>two</strong> user-assigned identities. <code>DefaultAzureCredential()</code> fails to get a token for Key Vault. What should you add?</p>
+<ul>
+<li>A. <code>AZURE_TENANT_ID</code></li>
+<li>B. <code>AZURE_CLIENT_ID</code> set to the client ID of the identity that has Key Vault access</li>
+<li>C. <code>AZURE_CLIENT_SECRET</code></li>
+<li>D. Enable the system-assigned identity</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> With user-assigned identities, the credential must know <strong>which</strong> one to use. Adding a client secret (C) would switch to a service principal instead.</p>
+</details>
+<hr />
+<h2 id="aks">AKS</h2>
+<h3 id="q19-crashed-container-logs">Q19. Crashed container logs</h3>
+<p>A pod is in <code>CrashLoopBackOff</code>. <code>kubectl logs mypod</code> shows nothing useful because the container just restarted. Which command shows the logs of the crashed instance?</p>
+<ul>
+<li>A. <code>kubectl describe node</code></li>
+<li>B. <code>kubectl logs mypod --previous</code></li>
+<li>C. <code>kubectl get events -A</code></li>
+<li>D. <code>kubectl top pod mypod</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> <code>--previous</code> (<code>-p</code>) prints logs from the last terminated container. <code>describe pod</code> shows the <em>reason</em> (e.g. OOMKilled), but not app logs.</p>
+</details>
+<h3 id="q20-pods-healthy-no-traffic">Q20. Pods healthy, no traffic</h3>
+<p>Pods are <code>Running</code> and <code>Ready</code>, but the <code>inference-api</code> Service returns connection errors. <code>kubectl get endpointslices -l kubernetes.io/service-name=inference-api</code> shows <strong>no endpoints</strong>. Most likely cause?</p>
+<ul>
+<li>A. The cluster autoscaler is disabled</li>
+<li>B. The Service <strong>selector doesn't match</strong> the pod labels</li>
+<li>C. ACR isn't attached</li>
+<li>D. The pods lack a liveness probe</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> A Service finds its pods by label selector. No matching labels means no endpoints. Also check <code>targetPort</code> against <code>containerPort</code>.</p>
+</details>
+<h3 id="q21-passwordless-access-from-pods">Q21. Passwordless access from pods</h3>
+<p>Order the steps so pods in namespace <code>ai</code> (service account <code>rag-sa</code>) can read Key Vault <strong>without secrets</strong>:</p>
+<ol>
+<li>Create a federated credential on the UAMI with the cluster OIDC issuer and subject <code>system:serviceaccount:ai:rag-sa</code></li>
+<li>Enable <code>--enable-oidc-issuer --enable-workload-identity</code> on the cluster</li>
+<li>Create a user-assigned managed identity and grant it Key Vault Secrets User</li>
+<li>Create the service account annotated with <code>azure.workload.identity/client-id</code></li>
+<li>Label the pod template <code>azure.workload.identity/use: "true"</code> and set <code>serviceAccountName: rag-sa</code></li>
+</ol>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>2 → 3 → 4 → 1 → 5</strong> (steps 2 and 3 can swap). The federated credential is the trust bridge between the Kubernetes service account and the Entra identity.</p>
+</details>
+<h3 id="q22-imagepullbackoff-from-acr">Q22. ImagePullBackOff from ACR</h3>
+<p>New pods show <code>ImagePullBackOff</code> with <em>unauthorized</em>. The image exists in <code>contosoacr</code>. Best fix?</p>
+<ul>
+<li>A. Enable the ACR admin user and create an imagePullSecret</li>
+<li>B. <code>az aks update -n aks1 -g rg --attach-acr contosoacr</code></li>
+<li>C. Make the registry public</li>
+<li>D. Restart the nodes</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> It grants <strong>AcrPull</strong> to the cluster's kubelet identity, with no stored credentials.</p>
+</details>
+<h3 id="q23-bad-release">Q23. Bad release</h3>
+<p>You deployed version 1.5 with <code>kubectl set image</code> and errors spiked. What's the fastest way back to the previous version?</p>
+<ul>
+<li>A. <code>kubectl delete deployment</code> and re-apply the old YAML</li>
+<li>B. <code>kubectl rollout undo deployment/inference-api</code></li>
+<li>C. <code>kubectl scale --replicas=0</code></li>
+<li>D. <code>az aks upgrade</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Deployments keep ReplicaSet history for rollbacks.</p>
+</details>
+<hr />
+<h2 id="azure-functions">Azure Functions</h2>
+<h3 id="q24-long-http-processing">Q24. Long HTTP processing</h3>
+<p>An HTTP-triggered function summarizes large documents and sometimes needs 6 minutes. Clients get a timeout after about 4 minutes. What should you implement?</p>
+<ul>
+<li>A. Raise <code>functionTimeout</code> to 10 minutes</li>
+<li>B. Move to the Premium plan</li>
+<li>C. <strong>Durable Functions async HTTP API</strong> pattern (return 202 with a status URL)</li>
+<li>D. Increase the instance memory</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>C.</strong> HTTP requests have a hard <strong>230-second</strong> load-balancer limit regardless of plan or <code>functionTimeout</code>. Return 202 and process asynchronously.</p>
+</details>
+<h3 id="q25-plan-choice">Q25. Plan choice</h3>
+<p>You need serverless billing with <strong>scale to zero</strong>, <strong>VNet integration</strong> to reach a private PostgreSQL, and fast scale-out. Which hosting plan?</p>
+<ul>
+<li>A. Consumption  B. <strong>Flex Consumption</strong>  C. Dedicated  D. Premium</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Flex Consumption = serverless + VNet + always-ready option. Classic Consumption has no VNet integration. Premium can't scale to zero.</p>
+</details>
+<h3 id="q26-timer-expression">Q26. Timer expression</h3>
+<p>A timer trigger must fire every <strong>15 minutes</strong>. Which schedule?</p>
+<ul>
+<li>A. <code>*/15 * * * *</code></li>
+<li>B. <code>0 */15 * * * *</code></li>
+<li>C. <code>15 * * * * *</code></li>
+<li>D. <code>0 0 */15 * * *</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> NCRONTAB has <strong>six</strong> fields (seconds first). A is a 5-field Unix cron. D = every 15 <em>hours</em>.</p>
+</details>
+<h3 id="q27-identity-based-trigger-connection">Q27. Identity-based trigger connection</h3>
+<p>A Service Bus queue trigger uses <code>connection="SbConn"</code>. You must remove the connection string and use the app's managed identity. What do you configure? (choose TWO)</p>
+<ul>
+<li>A. App setting <code>SbConn__fullyQualifiedNamespace = contoso.servicebus.windows.net</code></li>
+<li>B. App setting <code>SbConn = Endpoint=sb://...;SharedAccessKey=...</code></li>
+<li>C. Assign <strong>Azure Service Bus Data Receiver</strong> to the function app identity</li>
+<li>D. Assign <strong>Contributor</strong> on the namespace</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>A, C.</strong> The <code>__fullyQualifiedNamespace</code> suffix switches the binding to identity-based. A data-plane role is required: Contributor is control plane and can't receive messages.</p>
+</details>
+<h3 id="q28-poison-messages">Q28. Poison messages</h3>
+<p>A queue-triggered function keeps failing on one malformed message. What happens by default?</p>
+<ul>
+<li>A. It retries forever</li>
+<li>B. After <strong>5</strong> dequeue attempts the message moves to <code>&lt;queue&gt;-poison</code></li>
+<li>C. It's deleted after the first failure</li>
+<li>D. It moves to a Service Bus dead-letter queue</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Storage queues: <code>maxDequeueCount</code> = 5, then the <code>-poison</code> queue. (Service Bus uses its own DLQ after <code>MaxDeliveryCount</code>, default 10.)</p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
