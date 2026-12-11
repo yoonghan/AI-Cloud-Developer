@@ -41,6 +41,7 @@ spec:
   selector: { app: inference-api }        # routes to pods with this label
   ports: [{ port: 80, targetPort: 8080 }] # service port → container port
 ```
+
 - Apply and manage: `kubectl apply -f app.yaml` (declarative, idempotent), `kubectl delete -f app.yaml`, `kubectl get deploy,rs,pods,svc -n ai-workloads`.
 - Get credentials first: `az aks get-credentials -g rg -n myAKS`.
 - Rolling update by changing the image: `kubectl set image deployment/inference-api api=myregistry.azurecr.io/inference-api:1.5.0`, then `kubectl rollout status deployment/inference-api`. Roll back with **`kubectl rollout undo deployment/inference-api`**, and see revisions with `kubectl rollout history`.

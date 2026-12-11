@@ -14,6 +14,7 @@
 | --- | --- | --- | --- | --- |
 | Scale to zero | Yes (or always-ready instances) | Yes | No (min 1 always warm) | No |
 | Cold start | Reduced by always-ready | Yes | **None** (pre-warmed) | None (Always On) |
+| Billing | On-demand GB-s + executions; **$0 compute when idle** if always-ready is off. Always-ready instances add a baseline charge even when idle | Per execution + GB-s; $0 compute when idle | vCPU-s + GB-s for allocated instances; **always charged** for min 1 instance (EP1 ≈ $150+/month idle) | Fixed App Service plan price, whether used or not |
 | VNet integration | **Yes** | No | Yes | Yes (Basic+) |
 | Max scale out | 1,000 instances | 200 (Windows) / 100 (Linux) | 100 | 10–30 (App Service limits) |
 | OS | **Linux only** | Windows/Linux | Windows/Linux | Windows/Linux |
@@ -22,6 +23,7 @@
 
 - Exam rule of thumb: "serverless + VNet + fast scale" → **Flex Consumption**. "No cold start ever / custom container / long runs" → **Premium**. "Already paying for an App Service plan" → **Dedicated**. "Functions next to my microservices with KEDA" → **Container Apps**.
 - Flex Consumption: **per-function scaling** (HTTP functions scale separately from queue functions), instance memory sizes 512 MB / 2 GB / 4 GB, deployment from a blob container.
+- Idle costs on every plan, even when compute is $0: the required **storage account** (Flex also keeps its deployment blob container there), **Application Insights** / Log Analytics ingestion, and **networking** (NAT gateway, private endpoints) if you use VNet integration.
 
 ## Project Structure
 

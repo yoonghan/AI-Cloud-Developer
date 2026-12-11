@@ -224,6 +224,7 @@ az containerapp create \
 ## Dynamic sessions (AI scenarios)
 1. **Session pools** give you pre-warmed, Hyper-V isolated sandboxes on demand. Use case: run **LLM-generated code** safely (a code interpreter) or untrusted user code. Built-in Python/Node.js code interpreter pools or custom containers.
 2. Each session is identified by an ID you choose (e.g. per user or conversation). It's destroyed after a cooldown period.
+3. Full notes: [Dynamic Sessions](AzureContainerAppsDynamicSessions.md).
 
 
 ## Scale

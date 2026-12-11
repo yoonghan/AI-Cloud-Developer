@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | Core Question Answered | "What actions can this identity perform?" (e.g., read, write, delete) | "What specific repository can they perform these actions on?" |
 | Scope | Entire registry or broad resource group/subscription | Individual repositories or naming prefixes (via Microsoft Entra conditions) |
-| Role Definitions | Legacy roles like AcrPull, AcrPush, AcrDelete (registry-wide) | Fine-grained repository roles: Container |Registry Repository Reader, Writer, Contributor, Catalog Lister |
+| Role Definitions | Legacy roles like *AcrPull*, AcrPush, AcrDelete (registry-wide) | Fine-grained repository roles: Container | Registry Repository Reader, Writer, Contributor, Catalog Lister |
 Authorization Mode | RBAC Registry Permissions (Default) | RBAC Registry + ABAC Repository Permissions (Enabled on registry)
 | Use Case | Single-team registries or broad access (e.g., an AKS cluster pulling any image) | Multi-tenant or multi-team shared registries where Team A shouldn't touch Team B's images |
 
@@ -137,6 +137,29 @@ az acr task create \
 
 ## Security
 1. Enable Microsoft Defender for Containers at the subscription level to automatically trigger vulnerability scans upon image push.
+2. You can crate token with `az acr scope-map create --repository 'partner/*' content/write content/read .. && az acr token create.. && az acr token credential generate .. -expiration-in-days 90`. If Entra not avail.
 2. Use private endpoint for ACR to prevent public access. Requires premium tier. Pull from private use `properties.vnetImagePullEnabled`, `az resource update --resource-group <group-name> --name <app-name> --resource-type "Microsoft.Web/sites" --set properties.vnetImagePullEnabled [true|false]`. See [link](https://learn.microsoft.com/en-us/azure/app-service/configure-custom-container?tabs=debian&pivots=container-linux)
-3. There is an auto base-image triggers, to auto patch base image.
+3. There is an auto base-image triggers, to auto patch base image. But it has to have an ACR task created with az acr task create that has a base image update trigger. Condition:
+    - A task created with az acr task create that has a build step: a Dockerfile, or a build step in a multi-step YAML. A --cmd-only task with --context /dev/null (like your purge task) has no base image to track.
+    - The base image trigger is on. It's on by default (--base-image-trigger-enabled true). --base-image-trigger-type sets which base images count: Runtime (default): only the base image in the FROM of the final stage, All: base images in every stage of a multi-stage build.
+    - The task has run at least once. ACR finds the base image dependencies during a build, so a task that has never run tracks nothing.
+    - The base image is in a supported place: The same ACR, or another ACR. Another ACR needs credentials, for example az acr task credential add with a managed identity. A push there triggers the rebuild almost straight away. A public repo on Docker Hub or MCR. ACR checks these periodically (roughly every 10–60 minutes), so the rebuild comes some time after the update. 
+    - Private repos on other registries are not supported.
+    - FROM uses a tag, not a digest. ACR rebuilds when the digest behind the tag changes. FROM python:3.11 can trigger a rebuild. FROM python@sha256:... never will, because a digest can't change.
 4. Task runs with system-assigned managed identity by default.
+
+
+```
+# You need to run both to have it auto layer update.
+az acr task create \
+    --registry myregistry \
+    --name app-build \
+    --context https://github.com/myorg/inference-api.git \
+    --file Dockerfile \
+    --image inference-api:{{.Run.ID}} \
+    --git-access-token $PAT
+    # base image trigger is on by default
+    # add --commit-trigger-enabled false if you only want base image rebuilds
+
+az acr task run --registry myregistry --name app-build   # run once so ACR records the base image
+```

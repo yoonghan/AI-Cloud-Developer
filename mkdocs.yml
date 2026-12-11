@@ -32,6 +32,7 @@ nav:
     - AzureAppServices.md
     - AzureContainerInstance.md
     - AzureContainerApps.md
+    - AzureContainerAppsDynamicSessions.md
     - AzureKubernetes.md
     - AzureFoundry.md
     - AzureFunctions.md

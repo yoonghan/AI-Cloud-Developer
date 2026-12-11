@@ -7,7 +7,7 @@
 1. App Service plans determine the location, scale, and features available for the web app.
 2. Dedicated Plans (Basic, Standard, Premium): You select a VM size and pay a fixed hourly rate for that server to be powered on 24/7. You are billed the same amount whether 10,000 users visit your site or zero.
 3. **Free/Shared** have **no** VNet integration. **Basic and above** support regional VNet integration. It needs a dedicated subnet delegated to `Microsoft.Web/serverFarms`: minimum /28, recommended /26.
-4. WebApp = App Service.
+4. Standard have slots.
 5. All apps in one plan **share the same VMs**. Scaling the plan scales every app in it.
 
 ## Deploying a container

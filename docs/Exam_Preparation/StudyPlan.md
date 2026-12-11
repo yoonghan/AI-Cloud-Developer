@@ -75,7 +75,7 @@
 | "Key Vault rotates secrets natively" | Keys (policy) and certificates (auto-renew) yes; secrets need Event Grid + a Function |
 | "App Config reads Key Vault for you" | The **client app** resolves references, so the app identity needs Secrets User |
 | "Selectors: first one wins" | **Last** selector wins |
-| "Timer `*/5 * * * *`" | Functions NCRONTAB has 6 fields: `0 */5 * * * *` |
+| "Timer `*/5 * * * *`" | Functions NCRONTAB has 6 fields: `0 */5 * * * *`, `sec min hour day month week`, sec is only for function |
 
 ## Exam-day technique
 - Read the **last sentence first** (what's being asked), then the requirements: *least privilege*, *minimize cost*, *minimize administrative effort*, *without code changes*.
