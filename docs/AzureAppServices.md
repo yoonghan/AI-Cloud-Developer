@@ -171,3 +171,67 @@ AppServiceConsoleLogs
 2. **HTTPS Only** + **minimum TLS 1.2**; **client certificates** for mTLS.
 3. **Built-in authentication ("Easy Auth")**: sign-in with Microsoft Entra ID (and other providers) without code changes. The user's identity arrives in the `X-MS-CLIENT-PRINCIPAL-*` headers.
 4. **Access restrictions**: allow/deny inbound by IP, service tag, or VNet subnet. A **private endpoint** makes the app private-only.
+
+## Sidecar pattern
+
+1. it is 2 containers. The difference is in how they're coupled, not in whether they're separate containers.
+2. A fair comparison is a Kubernetes pod with two containers, not two pods. A pod's containers also share localhost and scale together, and App Service sidecars are modelled on that.
+3. "linuxFxVersion": "sitecontainers" tells App Service this app is a multi-container app whose containers will be registered separately. Without it, the app would be a single-image app or a runtime-stack app.
+4. Artifacts has to be shared, ideally to /home directory. 
+    - For durable write to something like Azure Blob or Azure File.
+    - The built-in mount is available unless the app sets WEBSITES_ENABLE_APP_SERVICE_STORAGE=false. 
+5. Must use "localhost" (not container name) to communicate.
+
+
+| Aspect | App Service sidecar | 2 pods/services + ingress |
+| --- | --- | --- |
+| Network | Shared network namespace, so localhost:11434 | Separate IPs, so service DNS or ingress URL |
+| Scaling | Scales together, 1 instance means 1 of each | Scale each independently |
+| Lifecycle | Deployed, restarted and placed together on the same instance | Independent |
+| Exposure | Only the **isMain** container gets public traffic; the sidecar isn't reachable from outside | Anything with an ingress rule is |
+| Latency and security | Loopback only, with no network hop and nothing to secure between them | Network hop, so you need TLS, auth and network policy |
+| Ops overhead | Almost none (no cluster, ingress or service discovery) | You run and configure all of that |
+
+See
+```json
+{
+       "kind": "app,linux",
+        "identity": {
+            "type": "UserAssigned",
+            "userAssignedIdentities": {identity_resource_id: {}},
+        },
+        "properties": {
+            "serverFarmId": plan_id,
+            "reserved": True,
+            "httpsOnly": False,
+            "siteConfig": {
+                "linuxFxVersion": "sitecontainers",
+                "alwaysOn": True,
+                "acrUseManagedIdentityCreds": True,
+            },
+        }
+}
+```
+
+4. Side car for ACA/Kube
+```
+# app.yaml
+properties:
+  environmentId: <container-apps-environment-resource-id>
+  configuration:
+    ingress:
+      external: true
+      targetPort: 8080          # only this port is exposed
+    registries:
+      - server: <acr>.azurecr.io
+        identity: <user-assigned-identity-resource-id>
+  template:
+    containers:
+      - name: chat-api          # main app
+        image: <acr>.azurecr.io/chat-api:v1
+      - name: model-server      # sidecar
+        image: <acr>.azurecr.io/model-server:v1
+        resources:
+          cpu: 2
+          memory: 4Gi
+```
