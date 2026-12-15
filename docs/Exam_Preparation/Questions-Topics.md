@@ -25,7 +25,7 @@ Your CI agent can't run Docker. You need to build the `Dockerfile` in the curren
 All your images use `FROM contosoacr.azurecr.io/base/python:3.12`. When the security team updates that base image, every app image must be rebuilt automatically. What should you configure?
 
 - A. An ACR webhook that calls a Logic App
-- B. An ACR task created with `az acr task create` that has a **base image update trigger**
+- B. An ACR task created with `az acr task create` that has a base image update trigger
 - C. Microsoft Defender for Containers
 - D. A retention policy on untagged manifests
 
@@ -36,7 +36,7 @@ All your images use `FROM contosoacr.azurecr.io/base/python:3.12`. When the secu
 Testers approved `rag-api:stable`. Someone later pushed a different image with the same tag, and production picked it up. How do you guarantee production runs **exactly** the tested image?
 
 - A. Use the `latest` tag
-- B. Reference the image by **digest** (`rag-api@sha256:...`)
+- B. Reference the image by digest (`rag-api@sha256:...`)
 - C. Enable the admin user
 - D. Enable geo-replication
 
@@ -47,7 +47,7 @@ Testers approved `rag-api:stable`. Someone later pushed a different image with t
 An external build system (no Microsoft Entra ID support) must **push only** to repositories under `partner/` in a Premium registry. What should you use?
 
 - A. The admin user
-- B. A **token** associated with a **scope map** that grants `content/write` on `partner/*`
+- B. A token associated with a scope map that grants `content/write` on `partner/*`
 - C. Assign AcrPush to a service principal at the registry scope
 - D. Anonymous pull
 
@@ -58,7 +58,7 @@ An external build system (no Microsoft Entra ID support) must **push only** to r
 AKS clusters in East US, West Europe and Southeast Asia pull from one registry. You need low-latency pulls and resilience to a regional outage, with **one registry name**. What do you need?
 
 - A. Three Basic registries and a script that copies images
-- B. A **Premium** registry with **geo-replication** to the three regions
+- B. A Premium registry with geo-replication to the three regions
 - C. A Standard registry with zone redundancy
 - D. `az acr import` on every push
 
@@ -85,7 +85,7 @@ An App Service for Containers must pull from ACR **without storing any password*
 
 - A. Enable a managed identity on the web app
 - B. Enable the ACR admin user
-- C. Assign the identity the **AcrPull** role on the registry
+- C. Assign the identity the AcrPull role on the registry
 - D. Set `acrUseManagedIdentityCreds` to `true` on the web app
 - E. Set `DOCKER_REGISTRY_SERVER_PASSWORD`
 
@@ -96,7 +96,7 @@ An App Service for Containers must pull from ACR **without storing any password*
 An app setting is `@Microsoft.KeyVault(SecretUri=https://kv1.vault.azure.net/secrets/openai-key/)`. You rotated the secret 10 minutes ago, but the app still uses the old value. What's the fastest supported fix?
 
 - A. Wait: the app never refreshes Key Vault references
-- B. **Restart the app** (or change any app setting) to force a re-fetch
+- B. Restart the app (or change any app setting) to force a re-fetch
 - C. Add the version ID to the URI
 - D. Give the app Key Vault Administrator
 
@@ -107,7 +107,7 @@ An app setting is `@Microsoft.KeyVault(SecretUri=https://kv1.vault.azure.net/sec
 Production and staging slots each have their own `DB_CONNECTION`. After a swap, production must keep using the production database. What should you do?
 
 - A. Use separate App Service plans
-- B. Mark `DB_CONNECTION` as a **deployment slot setting** (sticky)
+- B. Mark `DB_CONNECTION` as a deployment slot setting (sticky)
 - C. Disable auto swap
 - D. Store it in `web.config`
 
@@ -117,7 +117,7 @@ Production and staging slots each have their own `DB_CONNECTION`. After a swap, 
 ### Q10. Cheapest tier with slots
 You need staging slots and autoscale rules at the lowest cost. Which tier?
 
-- A. Free  B. Basic  C. **Standard**  D. Premium v3
+- A. Free  B. Basic  C. Standard  D. Premium v3
 
 ??? success "Answer"
     **C.** Slots and rule-based autoscale start at **Standard** (5 slots). Basic has neither.
@@ -129,9 +129,9 @@ You need staging slots and autoscale rules at the lowest cost. Which tier?
 ### Q11. Private backend
 A `web` container app must be public. An `inference` container app must be reachable **only** by `web`, without going over the internet. What should you configure? (choose TWO)
 
-- A. Deploy both apps in the **same environment**
-- B. `inference`: ingress **internal**
-- C. `inference`: ingress **external** with IP restrictions
+- A. Deploy both apps in the same environment
+- B. `inference`: ingress internal
+- C. `inference`: ingress external with IP restrictions
 - D. `web` calls `inference` by its public FQDN
 - E. Disable ingress on `web`
 
@@ -142,7 +142,7 @@ A `web` container app must be public. An `inference` container app must be reach
 You ran `az containerapp secret set` to update `openai-key`. The running app still uses the old value. Why, and what fixes it?
 
 - A. Secrets are cached for 24 hours, so wait
-- B. Updating a secret **doesn't create a new revision**: **restart the revision** (or deploy a new one)
+- B. Updating a secret doesn't create a new revision: restart the revision (or deploy a new one)
 - C. Secrets require multiple revision mode
 - D. Delete and recreate the app
 
@@ -188,7 +188,7 @@ A worker app (no ingress) must process `ai-jobs` from Service Bus, scale from **
 A re-embedding process must run **every night at 02:00 UTC**, run to completion, and retry once on failure. What should you create?
 
 - A. A container app with a cron KEDA rule
-- B. A Container Apps **job** with `--trigger-type Schedule --cron-expression "0 2 * * *" --replica-retry-limit 1`
+- B. A Container Apps job with `--trigger-type Schedule --cron-expression "0 2 * * *" --replica-retry-limit 1`
 - C. A container app with min replicas 1
 - D. A Container Apps job with `--trigger-type Event`
 
@@ -236,7 +236,7 @@ A pod is in `CrashLoopBackOff`. `kubectl logs mypod` shows nothing useful becaus
 Pods are `Running` and `Ready`, but the `inference-api` Service returns connection errors. `kubectl get endpointslices -l kubernetes.io/service-name=inference-api` shows **no endpoints**. Most likely cause?
 
 - A. The cluster autoscaler is disabled
-- B. The Service **selector doesn't match** the pod labels
+- B. The Service selector doesn't match the pod labels
 - C. ACR isn't attached
 - D. The pods lack a liveness probe
 
@@ -286,7 +286,7 @@ An HTTP-triggered function summarizes large documents and sometimes needs 6 minu
 
 - A. Raise `functionTimeout` to 10 minutes
 - B. Move to the Premium plan
-- C. **Durable Functions async HTTP API** pattern (return 202 with a status URL)
+- C. Durable Functions async HTTP API pattern (return 202 with a status URL)
 - D. Increase the instance memory
 
 ??? success "Answer"
@@ -295,7 +295,7 @@ An HTTP-triggered function summarizes large documents and sometimes needs 6 minu
 ### Q25. Plan choice
 You need serverless billing with **scale to zero**, **VNet integration** to reach a private PostgreSQL, and fast scale-out. Which hosting plan?
 
-- A. Consumption  B. **Flex Consumption**  C. Dedicated  D. Premium
+- A. Consumption  B. Flex Consumption  C. Dedicated  D. Premium
 
 ??? success "Answer"
     **B.** Flex Consumption = serverless + VNet + always-ready option. Classic Consumption has no VNet integration. Premium can't scale to zero.
@@ -316,8 +316,8 @@ A Service Bus queue trigger uses `connection="SbConn"`. You must remove the conn
 
 - A. App setting `SbConn__fullyQualifiedNamespace = contoso.servicebus.windows.net`
 - B. App setting `SbConn = Endpoint=sb://...;SharedAccessKey=...`
-- C. Assign **Azure Service Bus Data Receiver** to the function app identity
-- D. Assign **Contributor** on the namespace
+- C. Assign Azure Service Bus Data Receiver to the function app identity
+- D. Assign Contributor on the namespace
 
 ??? success "Answer"
     **A, C.** The `__fullyQualifiedNamespace` suffix switches the binding to identity-based. A data-plane role is required: Contributor is control plane and can't receive messages.
@@ -326,7 +326,7 @@ A Service Bus queue trigger uses `connection="SbConn"`. You must remove the conn
 A queue-triggered function keeps failing on one malformed message. What happens by default?
 
 - A. It retries forever
-- B. After **5** dequeue attempts the message moves to `<queue>-poison`
+- B. After 5 dequeue attempts the message moves to `<queue>-poison`
 - C. It's deleted after the first failure
 - D. It moves to a Service Bus dead-letter queue
 

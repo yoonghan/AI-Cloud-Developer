@@ -9,7 +9,7 @@ This domain carries the **highest exam weight (25–30%)**. Expect scenario ques
 ### Q1. Consistency for chat history
 A RAG chatbot stores each user's conversation in Cosmos DB (single write region, two read regions). A user must **always see their own latest message**. Other users may see slightly stale data. You want the **lowest RU cost and latency** that meets this. Which consistency level?
 
-- A. Strong  B. Bounded staleness  C. **Session**  D. Eventual
+- A. Strong  B. Bounded staleness  C. Session  D. Eventual
 
 ??? success "Answer"
     **C.** Session gives read-your-own-writes per client session at a normal RU cost. Strong and Bounded staleness cost about **2×** for reads. Eventual doesn't guarantee read-your-writes.
@@ -18,7 +18,7 @@ A RAG chatbot stores each user's conversation in Cosmos DB (single write region,
 `SELECT * FROM c WHERE c.tenantId = @t ORDER BY c.category ASC, c.createdAt DESC` returns an error saying the order-by query doesn't have a corresponding composite index. What should you add?
 
 - A. A spatial index
-- B. A **composite index** on `(/category ASC, /createdAt DESC)`
+- B. A composite index on `(/category ASC, /createdAt DESC)`
 - C. A range index on `/createdAt`
 - D. Set the indexing mode to `none`
 
@@ -39,7 +39,7 @@ A container ingests 5,000 documents per second. Queries only ever filter on `/te
 ### Q4. Vector index choice
 You'll store **3 million** product embeddings (1,536 dimensions) and need fast approximate search with high recall at the lowest RU cost. Which vector index type?
 
-- A. `flat`  B. `quantizedFlat`  C. **`diskANN`**  D. Range index on `/embedding/*`
+- A. `flat`  B. `quantizedFlat`  C. `diskANN`  D. Range index on `/embedding/*`
 
 ??? success "Answer"
     **C.** DiskANN suits large datasets (millions of vectors). `flat` is limited to **505 dimensions**, and `quantizedFlat` is recommended up to about 50,000 vectors per physical partition.
@@ -48,7 +48,7 @@ You'll store **3 million** product embeddings (1,536 dimensions) and need fast a
 Which statements are **true** about a container's vector configuration?
 
 - A. The vector embedding policy (path, dimensions, distance function) can be changed at any time
-- B. You should **exclude** the vector path (`/embedding/*`) from the regular included paths
+- B. You should exclude the vector path (`/embedding/*`) from the regular included paths
 - C. The account must have the NoSQL vector search capability enabled
 - D. The `flat` index supports 4,096 dimensions
 
@@ -80,9 +80,9 @@ Users search with natural language **and** exact product codes. You want one ran
 ### Q8. Change feed processor (choose THREE)
 You'll run a change feed processor on **three** container instances to generate embeddings for new or updated documents. Which are required?
 
-- A. A **lease container**
-- B. A **unique instance name** for each compute instance
-- C. The **same processor name** on all three instances
+- A. A lease container
+- B. A unique instance name for each compute instance
+- C. The same processor name on all three instances
 - D. A different lease container per instance
 - E. Strong consistency on the monitored container
 
@@ -93,7 +93,7 @@ You'll run a change feed processor on **three** container instances to generate 
 Your change feed handler removes deleted documents from a search index, but deletions never arrive. Using the default change feed mode, what should you do?
 
 - A. Enable the all-versions-and-deletes mode on a periodic-backup account
-- B. Use a **soft delete** flag (`isDeleted=true`) and a **TTL**, and handle the flag in the processor
+- B. Use a soft delete flag (`isDeleted=true`) and a TTL, and handle the flag in the processor
 - C. Use the pull model instead
 - D. Raise the lease container's RU
 
@@ -105,7 +105,7 @@ A SaaS app stores document chunks for 2,000 tenants. Most queries filter by tena
 
 - A. `/category`
 - B. `/id`
-- C. **Hierarchical partition key** `/tenantId` → `/documentId`
+- C. Hierarchical partition key `/tenantId` → `/documentId`
 - D. `/createdDate`
 
 ??? success "Answer"
@@ -115,7 +115,7 @@ A SaaS app stores document chunks for 2,000 tenants. Most queries filter by tena
 An app's managed identity has **Contributor** on the Cosmos DB account, but reading items with Entra ID returns 403. What should you assign?
 
 - A. Owner
-- B. **Cosmos DB Built-in Data Contributor** (or Data Reader) through `az cosmosdb sql role assignment create`
+- B. Cosmos DB Built-in Data Contributor (or Data Reader) through `az cosmosdb sql role assignment create`
 - C. DocumentDB Account Contributor
 - D. Reader
 
@@ -126,7 +126,7 @@ An app's managed identity has **Contributor** on the Cosmos DB account, but read
 Latency is high and connection errors appear under load. The code creates `new CosmosClient(...)` inside every HTTP request handler. Fix?
 
 - A. Switch to Eventual consistency
-- B. Use a **single (singleton) CosmosClient** for the app's lifetime
+- B. Use a single (singleton) CosmosClient for the app's lifetime
 - C. Increase RU/s
 - D. Disable indexing
 
@@ -141,7 +141,7 @@ Latency is high and connection errors appear under load. The code creates `new C
 `CREATE EXTENSION vector;` fails with *"extension vector is not allow-listed"*. What do you do first?
 
 - A. Restart the server
-- B. Add `vector` to the **`azure.extensions`** server parameter
+- B. Add `vector` to the `azure.extensions` server parameter
 - C. Upgrade to Memory Optimized
 - D. `CREATE EXTENSION pgvector;`
 
@@ -152,7 +152,7 @@ Latency is high and connection errors appear under load. The code creates `new C
 `CREATE INDEX ... USING hnsw (embedding vector_cosine_ops)` fails on a `vector(3072)` column (`text-embedding-3-large`). Which change lets you index it with the least loss of quality?
 
 - A. Use IVFFlat instead
-- B. Store or index as **`halfvec(3072)`** with `halfvec_cosine_ops`
+- B. Store or index as `halfvec(3072)` with `halfvec_cosine_ops`
 - C. Use `sparsevec`
 - D. Increase `maintenance_work_mem`
 
@@ -174,7 +174,7 @@ The index is `USING hnsw (embedding vector_cosine_ops)`. The query is `ORDER BY 
 A Functions app scales to 80 instances and PostgreSQL returns *"remaining connection slots are reserved"*. The server is **General Purpose**. What's the best fix with minimal code change?
 
 - A. Increase `max_connections` to 10,000
-- B. Enable built-in **PgBouncer** and connect on port **6432**
+- B. Enable built-in PgBouncer and connect on port 6432
 - C. Move to the Burstable tier
 - D. Use `sslmode=disable`
 
@@ -196,7 +196,7 @@ A Functions app scales to 80 instances and PostgreSQL returns *"remaining connec
 The table starts **empty**, gets documents continuously, and needs the best recall/latency. Memory is not a concern. Which index?
 
 - A. IVFFlat with lists=100
-- B. **HNSW**
+- B. HNSW
 - C. No index
 - D. B-tree on the embedding
 
@@ -207,7 +207,7 @@ The table starts **empty**, gets documents continuously, and needs the best reca
 The app gets a token once at startup and uses it as the password. After about an hour, *new* connections from the pool fail, while existing ones keep working. Fix?
 
 - A. Increase the token lifetime in Entra ID
-- B. Fetch a **fresh token for each new physical connection** (password callback / connection factory)
+- B. Fetch a fresh token for each new physical connection (password callback / connection factory)
 - C. Switch to `sslmode=verify-full`
 - D. Disable connection pooling
 
@@ -217,7 +217,7 @@ The app gets a token once at startup and uses it as the password. After about an
 ### Q20. Sizing for vectors
 10 million 1,536-dimension vectors with an HNSW index must answer in under 50 ms. Queries are slow, and `EXPLAIN (ANALYZE, BUFFERS)` shows mostly `shared read`. What should you change?
 
-- A. Scale to **Memory Optimized** (more RAM, so the index fits in memory)
+- A. Scale to Memory Optimized (more RAM, so the index fits in memory)
 - B. Switch to Burstable
 - C. Add read replicas only
 - D. Lower `max_connections`
@@ -234,7 +234,7 @@ You need a semantic cache with **vector similarity search** in Redis. Which offe
 
 - A. Azure Cache for Redis Basic
 - B. Azure Cache for Redis Standard
-- C. **Azure Managed Redis** with the RediSearch module
+- C. Azure Managed Redis with the RediSearch module
 - D. Azure Cache for Redis Premium with clustering
 
 ??? success "Answer"
@@ -266,7 +266,7 @@ You cache LLM answers for 5 minutes. Which command sets the value **and** TTL at
 Product data lives in Cosmos DB and is cached in Redis under `product:{id}`. Prices must update in the cache within seconds of a change in Cosmos DB. What's the best design?
 
 - A. A TTL of 24 hours
-- B. A Cosmos DB **change feed**–triggered function that `DEL`s (or updates) `product:{id}`
+- B. A Cosmos DB change feed–triggered function that `DEL`s (or updates) `product:{id}`
 - C. `FLUSHALL` every minute
 - D. Redis pub/sub from the client
 
@@ -288,7 +288,7 @@ Product data lives in Cosmos DB and is cached in Redis under `product:{id}`. Pri
 A hot key expires and 2,000 concurrent requests hit PostgreSQL at the same moment. Which techniques help? (choose TWO)
 
 - A. A lock with `SET lock:k 1 NX EX 10` so only one request rebuilds
-- B. Random **TTL jitter**
+- B. Random TTL jitter
 - C. Use `KEYS *` to find expiring keys
 - D. Turn off persistence
 
@@ -298,8 +298,8 @@ A hot key expires and 2,000 concurrent requests hit PostgreSQL at the same momen
 ### Q27. Entra connection to Azure Managed Redis
 Your container app connects to Azure Managed Redis with its managed identity. Which settings are correct? (choose TWO)
 
-- A. Port **10000** with TLS
-- B. Username = the managed identity's **object (principal) ID**, password = an Entra token for `https://redis.azure.com/.default`
+- A. Port 10000 with TLS
+- B. Username = the managed identity's object (principal) ID, password = an Entra token for `https://redis.azure.com/.default`
 - C. Port 6379 without TLS
 - D. Password = the primary access key, username = `default`
 

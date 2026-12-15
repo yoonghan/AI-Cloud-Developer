@@ -10,7 +10,7 @@ Part of the **Secure, monitor, and troubleshoot** domain (20–25%). Key Vault R
 The same setting `Rag:ModelDeployment` needs different values in Dev, Test and Prod, from **one** App Configuration store. What do you use?
 
 - A. Three stores
-- B. **Labels** (`Dev`, `Test`, `Prod`) on the same key
+- B. Labels (`Dev`, `Test`, `Prod`) on the same key
 - C. Tags
 - D. Snapshots
 
@@ -26,7 +26,7 @@ selects = [
 ```
 `Rag:TopK` = `5` (no label) and `8` (label `Prod`). What does the app read?
 
-- A. 8  B. **5**  C. Error  D. Both, as a list
+- A. 8  B. 5  C. Error  D. Both, as a list
 
 ??? success "Answer"
     **B.** **The last selector wins.** The null-label selector is last, so the defaults override Prod. Put the generic selector first and the environment selector last.
@@ -35,7 +35,7 @@ selects = [
 Operators change 6 related settings. The app must reload them **together**, and only once per change, while keeping request counts low. What should you implement?
 
 - A. Watch all 6 keys with `refresh_on`
-- B. A **sentinel key** in `refresh_on`, updated **after** the other changes
+- B. A sentinel key in `refresh_on`, updated after the other changes
 - C. Restart the app on each change
 - D. Set `refresh_interval=1`
 
@@ -45,8 +45,8 @@ Operators change 6 related settings. The app must reload them **together**, and 
 ### Q4. Key Vault reference fails to load
 App Configuration contains a Key Vault reference. The app's managed identity has **App Configuration Data Reader**, but loading fails when it tries to resolve the secret. What's missing?
 
-- A. Give the **App Configuration store's** identity access to Key Vault
-- B. Give the **app's identity** **Key Vault Secrets User** on the vault (and pass a Key Vault credential to the provider)
+- A. Give the App Configuration store's identity access to Key Vault
+- B. Give the app's identity Key Vault Secrets User on the vault (and pass a Key Vault credential to the provider)
 - C. Give the app Key Vault Reader
 - D. Move the secret into App Configuration as plain text
 
@@ -57,7 +57,7 @@ App Configuration contains a Key Vault reference. The app's managed identity has
 A new embedding model must be enabled for the `BetaTesters` group plus **20% of other users**, and each user must get a **consistent** experience. Which feature filter?
 
 - A. `Microsoft.Percentage`
-- B. **`Microsoft.Targeting`**
+- B. `Microsoft.Targeting`
 - C. `Microsoft.TimeWindow`
 - D. A label named `Beta`
 
@@ -69,7 +69,7 @@ You query the store directly with the REST API to read the feature flag `UseHybr
 
 - A. `UseHybridSearch`
 - B. `featureflag/UseHybridSearch`
-- C. **`.appconfig.featureflag/UseHybridSearch`**
+- C. `.appconfig.featureflag/UseHybridSearch`
 - D. `appconfig:featureflag:UseHybridSearch`
 
 ??? success "Answer"
@@ -79,7 +79,7 @@ You query the store directly with the REST API to read the feature flag `UseHybr
 Release 1.4 was tested with a specific set of configuration values. Production must use **exactly** those values even if someone edits the keys later. What should you use?
 
 - A. Revision history
-- B. A **snapshot**, referenced by name in the provider's selector
+- B. A snapshot, referenced by name in the provider's selector
 - C. Locking every key
 - D. Export to a JSON file in the repo
 
@@ -89,7 +89,7 @@ Release 1.4 was tested with a specific set of configuration values. Production m
 ### Q8. Tier choice
 You need a **99.99% SLA** and a replica in a second region with the replica included in the price. Which tier?
 
-- A. Free  B. Developer  C. Standard  D. **Premium**
+- A. Free  B. Developer  C. Standard  D. Premium
 
 ??? success "Answer"
     **D.** Premium includes one replica and the 99.99% SLA. Free and Developer have no geo-replication.
@@ -114,7 +114,7 @@ A developer has **Contributor** on the vault (RBAC permission model) but gets *F
 
 - A. Owner
 - B. Key Vault Administrator
-- C. **Key Vault Secrets User**
+- C. Key Vault Secrets User
 - D. Key Vault Reader
 
 ??? success "Answer"
@@ -124,7 +124,7 @@ A developer has **Contributor** on the vault (RBAC permission model) but gets *F
 A pipeline must **create, update and delete secrets** but never touch keys or certificates. Least privilege?
 
 - A. Key Vault Administrator
-- B. **Key Vault Secrets Officer**
+- B. Key Vault Secrets Officer
 - C. Key Vault Secrets User
 - D. Key Vault Contributor
 
@@ -134,8 +134,8 @@ A pipeline must **create, update and delete secrets** but never touch keys or ce
 ### Q12. Name already in use
 A deployment script deletes and recreates the secret `db-password`. Recreating it fails with a conflict. Why, and what can you do? (choose TWO)
 
-- A. Soft delete keeps the deleted secret: **recover** it, or
-- B. **Purge** the deleted secret (if purge protection isn't enabled), then recreate it
+- A. Soft delete keeps the deleted secret: recover it, or
+- B. Purge the deleted secret (if purge protection isn't enabled), then recreate it
 - C. Disable soft delete on the vault
 - D. Wait 24 hours
 
@@ -146,7 +146,7 @@ A deployment script deletes and recreates the secret `db-password`. Recreating i
 A PostgreSQL password stored in Key Vault must be rotated automatically before it expires. What's the recommended design?
 
 - A. A Key Vault rotation policy on the secret
-- B. Set `expires_on`, subscribe to the **`SecretNearExpiry`** Event Grid event, and have an **Azure Function** reset the password in PostgreSQL and write a new secret version
+- B. Set `expires_on`, subscribe to the `SecretNearExpiry` Event Grid event, and have an Azure Function reset the password in PostgreSQL and write a new secret version
 - C. A Logic App that runs daily and deletes the secret
 - D. Store the password in App Configuration instead
 
@@ -156,9 +156,9 @@ A PostgreSQL password stored in Key Vault must be rotated automatically before i
 ### Q14. Customer-managed key prerequisites (choose THREE)
 You'll encrypt a storage account with a customer-managed key from Key Vault. What's required?
 
-- A. **Soft delete and purge protection** enabled on the vault
-- B. An **RSA** key of 2048, 3072 or 4096 bits
-- C. The storage account's identity has **Key Vault Crypto Service Encryption User**
+- A. Soft delete and purge protection enabled on the vault
+- B. An RSA key of 2048, 3072 or 4096 bits
+- C. The storage account's identity has Key Vault Crypto Service Encryption User
 - D. An EC P-521 key
 - E. An RSA 1024-bit key
 
@@ -169,7 +169,7 @@ You'll encrypt a storage account with a customer-managed key from Key Vault. Wha
 Every API request reads 3 secrets from Key Vault. At peak, Key Vault returns **429**. Best fix?
 
 - A. Request a higher limit from support
-- B. **Cache** the secrets in the app (or use App Configuration Key Vault references with a refresh interval)
+- B. Cache the secrets in the app (or use App Configuration Key Vault references with a refresh interval)
 - C. Create one vault per instance
 - D. Use the Premium tier
 
@@ -180,7 +180,7 @@ Every API request reads 3 secrets from Key Vault. At peak, Key Vault returns **4
 Key Vault has public access **disabled** and a private endpoint. A container app in the peered VNet still resolves `kv1.vault.azure.net` to a public IP and fails. What's missing?
 
 - A. A service endpoint for Microsoft.Storage
-- B. A **private DNS zone `privatelink.vaultcore.azure.net`** linked to the app's VNet
+- B. A private DNS zone `privatelink.vaultcore.azure.net` linked to the app's VNet
 - C. Key Vault Administrator for the app
 - D. HTTPS Only
 
@@ -190,7 +190,7 @@ Key Vault has public access **disabled** and a private endpoint. A container app
 ### Q17. Inventory tool
 A compliance tool must **list secret names and expiry dates** but must **never** read values. Which role?
 
-- A. **Key Vault Reader**
+- A. Key Vault Reader
 - B. Key Vault Secrets User
 - C. Reader
 - D. Key Vault Secrets Officer
@@ -202,7 +202,7 @@ A compliance tool must **list secret names and expiry dates** but must **never**
 An app needs the PFX (including the private key) of a certificate stored in Key Vault. How does it get it?
 
 - A. `CertificateClient.get_certificate()` returns the private key
-- B. Read the **secret** with the same name as the certificate (role: Key Vault Secrets User)
+- B. Read the secret with the same name as the certificate (role: Key Vault Secrets User)
 - C. Export the key with `KeyClient`
 - D. It's impossible
 
@@ -213,7 +213,7 @@ An app needs the PFX (including the private key) of a certificate stored in Key 
 Should the App Service reference `@Microsoft.KeyVault(SecretUri=https://kv1.vault.azure.net/secrets/api-key/3f2a...)` pick up a rotated secret?
 
 - A. Yes, within 24 hours
-- B. **No**: the URI includes a **version**, so it stays pinned to that version
+- B. No: the URI includes a version, so it stays pinned to that version
 - C. Yes, immediately
 - D. Only after a swap
 
