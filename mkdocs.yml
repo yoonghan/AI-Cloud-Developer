@@ -59,6 +59,7 @@ nav:
     - Exam_Preparation/Questions-Topics.md
     - Exam_Preparation/Questions-Storage.md
     - Exam_Preparation/Questions-Configuration.md
+    - Exam_Preparation/Questions-Monitoring.md
     - Exam_Preparation/Notes.md
     - Exam_Preparation/Labs.md
 markdown_extensions:
