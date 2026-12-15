@@ -1,0 +1,2425 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Han">
+      
+      
+        <link rel="canonical" href="https://yoonghan.github.io/AI-Cloud-Developer/Exam_Preparation/Questions-Monitoring/">
+      
+      
+        <link rel="prev" href="../Questions-Configuration/">
+      
+      
+        <link rel="next" href="../Notes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Practice Questions: Monitoring (OpenTelemetry, Application Insights, Azure Monitor, KQL) - AI Developer, covering both AI-200 and AI-103</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="azure" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#practice-questions-monitoring-opentelemetry-application-insights-azure-monitor-kql" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Developer, covering both AI-200 and AI-103" class="md-header__button md-logo" aria-label="AI Developer, covering both AI-200 and AI-103" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Developer, covering both AI-200 and AI-103
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Practice Questions: Monitoring (OpenTelemetry, Application Insights, Azure Monitor, KQL)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="azure" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="azure" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Basic/" class="md-tabs__link">
+          
+  
+  
+  Topics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Storage/CosmosDb/" class="md-tabs__link">
+          
+  
+  
+  Storage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Configuration/AppConfiguration/" class="md-tabs__link">
+          
+  
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Monitoring/Telemetry/" class="md-tabs__link">
+          
+  
+  
+  Monitoring
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../MessagingSystem/EventGrid/" class="md-tabs__link">
+          
+  
+  
+  MessagingSystem
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../General/ArtificialIntelligence/" class="md-tabs__link">
+          
+  
+  
+  General
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../StudyPlan/" class="md-tabs__link">
+          
+  
+  
+  Exam
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI Developer, covering both AI-200 and AI-103" class="md-nav__button md-logo" aria-label="AI Developer, covering both AI-200 and AI-103" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI Developer, covering both AI-200 and AI-103
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureContainerRegistry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Registry (ACR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureAppServices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure App services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureContainerInstance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Instance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureContainerApps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Apps (ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureContainerAppsDynamicSessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Apps Dynamic Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureKubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Kubernetes Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureFoundry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Foundry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AzureFunctions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Storage/CosmosDb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosmos DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Storage/Postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Storage/Redis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Configuration/AppConfiguration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Application Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Configuration/KeyVault/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Vault
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitoring
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Monitoring/Telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open telemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Monitoring/Monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MessagingSystem
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MessagingSystem
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MessagingSystem/EventGrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MessagingSystem/EventHub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MessagingSystem/ServiceBus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Bus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    General
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../General/ArtificialIntelligence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artificial Intelligence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../General/AzureCognitive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Cognative
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../General/DevOps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exam
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exam
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../StudyPlan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-200 15-Day Study Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Questions-Topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Topics (Containers, App Service, Functions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Questions-Storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Storage (Cosmos DB, PostgreSQL, Redis)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Questions-Configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Configuration (App Configuration, Key Vault)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Monitoring (OpenTelemetry, Application Insights, Azure Monitor, KQL)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Questions: Monitoring (OpenTelemetry, Application Insights, Azure Monitor, KQL)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#opentelemetry-and-application-insights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenTelemetry and Application Insights
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenTelemetry and Application Insights">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q1-where-does-a-span-land" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q1. Where does a span land?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q2-a-worker-that-reads-a-queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q2. A worker that reads a queue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q3-minimum-code-to-send-telemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q3. Minimum code to send telemetry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q4-sampling-makes-the-counts-too-low" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q4. Sampling makes the counts too low
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q5-cap-telemetry-volume-per-second" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q5. Cap telemetry volume per second
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q6-broken-traces-after-sampling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q6. Broken traces after sampling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q7-two-services-one-cloud-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q7. Two services, one cloud role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q8-block-connection-string-only-ingestion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q8. Block connection-string-only ingestion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q9-the-collector-exporter-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q9. The collector exporter name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q10-correlate-across-a-queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10. Correlate across a queue
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-monitor-alerts-and-kql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Monitor, alerts and KQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Monitor, alerts and KQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q11-which-table-which-portal-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11. Which table, which portal name?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12-error-rate-over-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12. Error rate over time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q13-slowest-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q13. Slowest operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q14-metric-alert-or-log-alert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q14. Metric alert or log alert?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q15-mask-data-before-it-is-stored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q15. Mask data before it is stored
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q16-a-container-app-is-crash-looping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q16. A container app is crash-looping
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exam Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Labs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#opentelemetry-and-application-insights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenTelemetry and Application Insights
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenTelemetry and Application Insights">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q1-where-does-a-span-land" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q1. Where does a span land?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q2-a-worker-that-reads-a-queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q2. A worker that reads a queue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q3-minimum-code-to-send-telemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q3. Minimum code to send telemetry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q4-sampling-makes-the-counts-too-low" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q4. Sampling makes the counts too low
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q5-cap-telemetry-volume-per-second" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q5. Cap telemetry volume per second
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q6-broken-traces-after-sampling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q6. Broken traces after sampling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q7-two-services-one-cloud-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q7. Two services, one cloud role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q8-block-connection-string-only-ingestion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q8. Block connection-string-only ingestion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q9-the-collector-exporter-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q9. The collector exporter name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q10-correlate-across-a-queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10. Correlate across a queue
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-monitor-alerts-and-kql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Monitor, alerts and KQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Monitor, alerts and KQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q11-which-table-which-portal-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11. Which table, which portal name?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12-error-rate-over-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12. Error rate over time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q13-slowest-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q13. Slowest operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q14-metric-alert-or-log-alert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q14. Metric alert or log alert?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q15-mask-data-before-it-is-stored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q15. Mask data before it is stored
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q16-a-container-app-is-crash-looping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q16. A container app is crash-looping
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="practice-questions-monitoring-opentelemetry-application-insights-azure-monitor-kql">Practice Questions: Monitoring (OpenTelemetry, Application Insights, Azure Monitor, KQL)</h1>
+<p>Part of the <strong>Secure, monitor, and troubleshoot</strong> domain (20–25%). Expect <code>configure_azure_monitor()</code>, span kinds and the tables they map to, sampling, <code>itemCount</code>, KQL, alerts and Entra-only ingestion. Answer each one before you open the answer. If you get it wrong, re-read <a href="../../Monitoring/Telemetry/">Telemetry</a> or <a href="../../Monitoring/Monitor/">Monitor</a>.</p>
+<hr />
+<h2 id="opentelemetry-and-application-insights">OpenTelemetry and Application Insights</h2>
+<h3 id="q1-where-does-a-span-land">Q1. Where does a span land?</h3>
+<p>A RAG API calls Azure OpenAI with <code>tracer.start_as_current_span("CallLlm", kind=SpanKind.CLIENT)</code>. In which Application Insights table do you find it?</p>
+<ul>
+<li>A. requests</li>
+<li>B. traces</li>
+<li>C. dependencies</li>
+<li>D. customEvents</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>C.</strong> <code>CLIENT</code>, <code>PRODUCER</code> and <code>INTERNAL</code> spans map to <code>dependencies</code>. <code>SERVER</code> and <code>CONSUMER</code> spans map to <code>requests</code>. <code>traces</code> holds log messages, not spans.</p>
+</details>
+<h3 id="q2-a-worker-that-reads-a-queue">Q2. A worker that reads a queue</h3>
+<p>A Python worker receives messages from Service Bus and wraps the handling code in a span. You want it to appear as a <strong>request</strong> in Application Insights. Which span kind?</p>
+<ul>
+<li>A. INTERNAL</li>
+<li>B. CLIENT</li>
+<li>C. PRODUCER</li>
+<li>D. CONSUMER</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>D.</strong> <code>CONSUMER</code> (like <code>SERVER</code>) maps to <code>requests</code>. <code>INTERNAL</code> is the default when no kind is given, and it maps to <code>dependencies</code>.</p>
+</details>
+<h3 id="q3-minimum-code-to-send-telemetry">Q3. Minimum code to send telemetry</h3>
+<p>You have a FastAPI app and want requests, outgoing HTTP calls and logs sent to Application Insights with the <strong>least code</strong>. What do you do?</p>
+<ul>
+<li>A. Install <code>azure-monitor-opentelemetry</code> and call <code>configure_azure_monitor()</code> once at startup</li>
+<li>B. Hand-write a <code>TracerProvider</code>, <code>BatchSpanProcessor</code> and exporter for each signal</li>
+<li>C. Use the deprecated <code>applicationinsights</code> SDK</li>
+<li>D. Enable Application Insights on the resource and change nothing in code</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>A.</strong> The distro wires traces, metrics and logs and auto-instruments supported libraries. It reads <code>APPLICATIONINSIGHTS_CONNECTION_STRING</code> when no <code>connection_string</code> is passed. B works but isn't the least code. C is retired. D gives codeless auto-instrumentation only for some App Service runtimes, not for Python.</p>
+</details>
+<h3 id="q4-sampling-makes-the-counts-too-low">Q4. Sampling makes the counts too low</h3>
+<p>Sampling is at 10%. <code>requests | summarize count()</code> returns 1,000, but you need the <strong>true</strong> number of requests. What do you run?</p>
+<ul>
+<li>A. <code>summarize count() * 10</code></li>
+<li>B. <code>summarize sum(itemCount)</code></li>
+<li>C. <code>summarize dcount(id)</code></li>
+<li>D. Disable sampling, then use <code>count()</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Each stored row carries <code>itemCount</code>, the number of original events it represents. <code>sum(itemCount)</code> is accurate even when the rate changes over time. A hard-codes a ratio that may not hold. D works only for data collected after the change.</p>
+</details>
+<h3 id="q5-cap-telemetry-volume-per-second">Q5. Cap telemetry volume per second</h3>
+<p>Traffic is bursty. You want <strong>at most about 2 traces per second</strong>, whatever the load. Which setting?</p>
+<ul>
+<li>A. <code>sampling_ratio=0.02</code></li>
+<li>B. <code>traces_per_second=2</code></li>
+<li>C. <code>OTEL_TRACES_SAMPLER=microsoft.fixed_percentage</code> with arg <code>2</code></li>
+<li>D. <code>APPLICATIONINSIGHTS_SAMPLING_PERCENTAGE=2</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Rate-limited sampling caps traces per second. <code>sampling_ratio</code> is a fixed fraction (0.0 to 1.0), so it follows traffic. A fixed-percentage sampler argument of <code>2</code> is invalid because it's a ratio, not a percent.</p>
+</details>
+<h3 id="q6-broken-traces-after-sampling">Q6. Broken traces after sampling</h3>
+<p>A teammate worries that lowering <code>sampling_ratio</code> will leave child spans without their parents. What is true?</p>
+<ul>
+<li>A. Yes, child spans are dropped independently</li>
+<li>B. No, the decision is made per trace from the trace ID, so a trace is kept or dropped whole</li>
+<li>C. Yes, but only for dependencies</li>
+<li>D. No, but only with rate-limited sampling</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Sampling is deterministic on the trace ID and the decision is propagated, so all spans of a trace are kept or dropped together across services.</p>
+</details>
+<h3 id="q7-two-services-one-cloud-role">Q7. Two services, one cloud role</h3>
+<p>Two services both show as <code>unknown_service</code> in Application Map. How do you give each its own node?</p>
+<ul>
+<li>A. Set a different connection string per service</li>
+<li>B. Set <code>OTEL_SERVICE_NAME</code> (and optionally <code>service.namespace</code> in <code>OTEL_RESOURCE_ATTRIBUTES</code>)</li>
+<li>C. Name the spans differently</li>
+<li>D. Use a different Log Analytics workspace per service</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> <code>service.name</code> (with <code>service.namespace</code>) becomes <code>cloud_RoleName</code>, and <code>service.instance.id</code> becomes <code>cloud_RoleInstance</code>. Span names don't affect the map.</p>
+</details>
+<h3 id="q8-block-connection-string-only-ingestion">Q8. Block connection-string-only ingestion</h3>
+<p>Security requires that <strong>only identities with RBAC</strong> can send telemetry. A stolen connection string must be useless. What do you configure?</p>
+<ul>
+<li>A. Rotate the instrumentation key monthly</li>
+<li>B. Set "Disable local authentication" on the Application Insights resource, and pass a managed identity credential to <code>configure_azure_monitor</code>, with Monitoring Metrics Publisher on the resource</li>
+<li>C. Put the connection string in Key Vault</li>
+<li>D. Use Private Link only</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> With local auth disabled, ingestion needs an Entra token, so the identity needs <code>Monitoring Metrics Publisher</code>. Key Vault (C) still leaves a working shared secret. Private Link (D) limits the network path, not who may send.</p>
+</details>
+<h3 id="q9-the-collector-exporter-name">Q9. The collector exporter name</h3>
+<p>You run an OpenTelemetry Collector in AKS that forwards to Application Insights. Which exporter do you configure?</p>
+<ul>
+<li>A. <code>applicationinsights</code></li>
+<li>B. <code>azuremonitor</code></li>
+<li>C. <code>otlphttp</code> to the instrumentation key</li>
+<li>D. <code>jaeger</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> The collector exporter is <code>azuremonitor</code>, and the destination is Azure Monitor (Application Insights is a feature of it). There is no <code>applicationinsights</code> exporter.</p>
+</details>
+<h3 id="q10-correlate-across-a-queue">Q10. Correlate across a queue</h3>
+<p>Service A puts a message on a queue and Service B processes it. You want one trace across both. What must you do when your code builds the message?</p>
+<ul>
+<li>A. Nothing, queues propagate context by themselves</li>
+<li>B. Inject the W3C <code>traceparent</code> into the message properties on send and extract it on receive</li>
+<li>C. Reuse the same span ID in both services</li>
+<li>D. Send both services to the same workspace</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Context travels in HTTP headers automatically, but for custom carriers such as message properties you call <code>propagate.inject</code> and <code>propagate.extract</code>. The <code>traceparent</code> holds trace ID and parent span ID (<code>00-&lt;trace-id&gt;-&lt;span-id&gt;-01</code>).</p>
+</details>
+<hr />
+<h2 id="azure-monitor-alerts-and-kql">Azure Monitor, alerts and KQL</h2>
+<h3 id="q11-which-table-which-portal-name">Q11. Which table, which portal name?</h3>
+<p>In the Log Analytics workspace of a workspace-based Application Insights, the exceptions table is called:</p>
+<ul>
+<li>A. exceptions</li>
+<li>B. AppExceptions</li>
+<li>C. AzureDiagnostics</li>
+<li>D. ContainerAppConsoleLogs_CL</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> In the workspace the tables are <code>AppRequests</code>, <code>AppDependencies</code>, <code>AppExceptions</code>, <code>AppTraces</code>, <code>AppMetrics</code>. The classic names (<code>requests</code>, <code>exceptions</code>, ...) are used inside the Application Insights resource.</p>
+</details>
+<h3 id="q12-error-rate-over-time">Q12. Error rate over time</h3>
+<p>You need a chart of failed requests per 5 minutes for the last 24 hours. Which query?</p>
+<ul>
+<li>A. <code>requests | where success == false | summarize count() by timestamp | render timechart</code></li>
+<li>B. <code>requests | where timestamp &gt; ago(24h) and success == false | summarize sum(itemCount) by bin(timestamp, 5m) | render timechart</code></li>
+<li>C. <code>requests | top 24h by timestamp | render barchart</code></li>
+<li>D. <code>requests | project bin(timestamp, 5m) | render timechart</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Filter by time, then <code>summarize ... by bin(timestamp, 5m)</code> and <code>render timechart</code>. A groups by the raw timestamp, D does no aggregation, and C is not valid KQL.</p>
+</details>
+<h3 id="q13-slowest-operations">Q13. Slowest operations</h3>
+<p>Which query returns the 95th percentile duration of requests per operation name?</p>
+<ul>
+<li>A. <code>requests | summarize percentile(duration, 95) by name</code></li>
+<li>B. <code>requests | summarize avg(duration) by name</code></li>
+<li>C. <code>requests | top 95 by duration</code></li>
+<li>D. <code>requests | summarize p95(duration)</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>A.</strong> <code>percentile(column, n)</code> with <code>summarize ... by</code>. There is no <code>p95</code> function.</p>
+</details>
+<h3 id="q14-metric-alert-or-log-alert">Q14. Metric alert or log alert?</h3>
+<p>You need an alert when CPU of a container app is <strong>above 80% for 5 minutes</strong>, and a message when it goes back to normal. Which is the best fit?</p>
+<ul>
+<li>A. A log search alert with a KQL query</li>
+<li>B. A metric alert with a static threshold (stateful: it sends a resolved notification)</li>
+<li>C. An activity log alert</li>
+<li>D. A workbook</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> Metric alerts are near real time and stateful. Log search alerts fit conditions that need KQL, and activity log alerts react to control-plane events. If the "normal" level is unknown, use a dynamic threshold.</p>
+</details>
+<h3 id="q15-mask-data-before-it-is-stored">Q15. Mask data before it is stored</h3>
+<p>Logs contain customer email addresses. They must be <strong>masked before they are written</strong> to the workspace, without changing the app. Which feature?</p>
+<ul>
+<li>A. A workbook parameter</li>
+<li>B. A transformation in a data collection rule (DCR)</li>
+<li>C. A KQL function used by readers</li>
+<li>D. A shorter retention period</li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> A DCR transformation (KQL on the <code>source</code> stream) filters or masks data in flight. A and C hide data only at read time. D only deletes data later.</p>
+</details>
+<h3 id="q16-a-container-app-is-crash-looping">Q16. A container app is crash-looping</h3>
+<p>Your Container Apps environment sends logs to Log Analytics. Where do you look for <strong>why the revision failed to start</strong> (image pull, probe failure)?</p>
+<ul>
+<li>A. <code>ContainerAppConsoleLogs_CL</code></li>
+<li>B. <code>ContainerAppSystemLogs_CL</code></li>
+<li>C. <code>AppTraces</code></li>
+<li>D. <code>AzureActivity</code></li>
+</ul>
+<details class="success">
+<summary>Answer</summary>
+<p><strong>B.</strong> System logs hold platform events (image pull, probes, scaling). Console logs hold stdout and stderr of your code. <code>az containerapp logs show --type system</code> reads the same data.</p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
